@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://bs813r8wk608v"]
-
-[node name="GraphNode" type="GraphNode" unique_id=1043667131]
-offset_top = -1.0
-offset_right = 150.0
-offset_bottom = 99.0
-pivot_offset_ratio = Vector2(0.5, 0.5)
-title = "NewState"

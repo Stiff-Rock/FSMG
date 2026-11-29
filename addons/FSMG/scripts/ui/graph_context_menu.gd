@@ -1,8 +1,9 @@
+@tool
 extends Container
-class_name NodeContextMenu
+class_name GraphContextMenu
 
 @export_category("References")
-@export var remove_state_btn: Button
+@export var add_state_btn: Button
 
 # State
 var is_open: bool = false
@@ -11,8 +12,8 @@ var is_open: bool = false
 func _ready() -> void:
 	visible = false
 
-func _on_remove_state_btn_pressed(callback: Callable):
-	remove_state_btn.pressed.connect(_add_callback(callback))
+func _on_add_state_btn_pressed(callback: Callable):
+	add_state_btn.pressed.connect(_add_callback(callback))
 
 
 func open(mouse_position: Vector2) -> void:

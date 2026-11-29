@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://cw57ydw7p3ibh"]
 
-[ext_resource type="Script" uid="uid://dd4sqwjolike2" path="res://addons/FSMG/scripts/graph_control.gd" id="1_3ly36"]
-[ext_resource type="Script" uid="uid://bylhmwjr6goe0" path="res://addons/FSMG/scripts/graph_context_menu.gd" id="2_ctt8m"]
+[ext_resource type="Script" uid="uid://dd4sqwjolike2" path="res://addons/FSMG/scripts/ui/graph_control.gd" id="1_3ly36"]
+[ext_resource type="Script" uid="uid://bylhmwjr6goe0" path="res://addons/FSMG/scripts/ui/graph_context_menu.gd" id="2_ctt8m"]
 [ext_resource type="Texture2D" uid="uid://mdhw4hug7dp7" path="res://icon.svg" id="2_s2k2n"]
-[ext_resource type="Script" uid="uid://btfd5yrtwt6ad" path="res://addons/FSMG/scripts/node_context_menu.gd" id="4_07g3k"]
+[ext_resource type="Script" uid="uid://btfd5yrtwt6ad" path="res://addons/FSMG/scripts/ui/node_context_menu.gd" id="4_07g3k"]
+[ext_resource type="Script" uid="uid://dq7hbstcie5gf" path="res://addons/FSMG/scripts/ui/rename_node_popup.gd" id="5_1rgqu"]
+[ext_resource type="Script" uid="uid://cyoc427glfyoq" path="res://addons/FSMG/scripts/fsmg_input_manager.gd" id="6_por11"]
 
 [node name="FsmgDock" type="Control" unique_id=661020765]
 layout_mode = 3
@@ -13,7 +15,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="GraphEdit" type="GraphEdit" parent="." unique_id=1061260968 node_paths=PackedStringArray("_graph_context_menu", "_node_context_menu")]
+[node name="FSMG_InputManager" type="Node" parent="." unique_id=347698276]
+script = ExtResource("6_por11")
+
+[node name="GraphEdit" type="GraphEdit" parent="." unique_id=1061260968 node_paths=PackedStringArray("_input_manager", "_graph_context_menu", "_state_context_menu", "_rename_state_popup")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,15 +28,16 @@ grow_vertical = 2
 grid_pattern = 1
 show_arrange_button = false
 script = ExtResource("1_3ly36")
+_input_manager = NodePath("../FSMG_InputManager")
 _graph_context_menu = NodePath("../GraphContextMenu")
-_node_context_menu = NodePath("../NodeContextMenu")
+_state_context_menu = NodePath("../StateContextMenu")
+_rename_state_popup = NodePath("../RenameStatePopup")
 
 [node name="GraphContextMenu" type="PanelContainer" parent="." unique_id=1445639459 node_paths=PackedStringArray("add_state_btn")]
+visible = false
 layout_mode = 0
-offset_left = 607.0
-offset_top = 211.0
-offset_right = 737.0
-offset_bottom = 269.0
+offset_right = 130.0
+offset_bottom = 58.0
 script = ExtResource("2_ctt8m")
 add_state_btn = NodePath("ContextMenu/AddStateBtn")
 
@@ -49,25 +55,57 @@ text = "New State"
 icon = ExtResource("2_s2k2n")
 expand_icon = true
 
-[node name="NodeContextMenu" type="PanelContainer" parent="." unique_id=1214776653 node_paths=PackedStringArray("remove_state_btn")]
+[node name="StateContextMenu" type="PanelContainer" parent="." unique_id=1214776653 node_paths=PackedStringArray("rename_state_btn", "remove_state_btn")]
+visible = false
 layout_mode = 0
-offset_left = 607.0
-offset_top = 211.0
-offset_right = 737.0
-offset_bottom = 269.0
+offset_right = 130.0
+offset_bottom = 93.0
 script = ExtResource("4_07g3k")
+rename_state_btn = NodePath("ContextMenu/RenameStateBtn")
 remove_state_btn = NodePath("ContextMenu/RemoveStateBtn")
 
-[node name="ContextMenu" type="VBoxContainer" parent="NodeContextMenu" unique_id=1143817334]
+[node name="ContextMenu" type="VBoxContainer" parent="StateContextMenu" unique_id=1143817334]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="NodeContextMenu/ContextMenu" unique_id=1524098575]
+[node name="Label" type="Label" parent="StateContextMenu/ContextMenu" unique_id=1524098575]
 layout_mode = 2
 text = "Node Actions"
 horizontal_alignment = 1
 
-[node name="RemoveStateBtn" type="Button" parent="NodeContextMenu/ContextMenu" unique_id=503998142]
+[node name="RenameStateBtn" type="Button" parent="StateContextMenu/ContextMenu" unique_id=1212826784]
+layout_mode = 2
+text = "Rename State"
+icon = ExtResource("2_s2k2n")
+expand_icon = true
+
+[node name="RemoveStateBtn" type="Button" parent="StateContextMenu/ContextMenu" unique_id=503998142]
 layout_mode = 2
 text = "Remove State"
 icon = ExtResource("2_s2k2n")
 expand_icon = true
+
+[node name="RenameStatePopup" type="PanelContainer" parent="." unique_id=1158705461 node_paths=PackedStringArray("_line_edit", "_ok_btn")]
+visible = false
+layout_mode = 0
+offset_right = 210.0
+offset_bottom = 40.0
+script = ExtResource("5_1rgqu")
+_line_edit = NodePath("HBox/LineEdit")
+_ok_btn = NodePath("HBox/OkBtn")
+
+[node name="HBox" type="HBoxContainer" parent="RenameStatePopup" unique_id=695147883]
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="RenameStatePopup/HBox" unique_id=1682409837]
+custom_minimum_size = Vector2(150, 31)
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
+placeholder_text = "New Name"
+
+[node name="OkBtn" type="Button" parent="RenameStatePopup/HBox" unique_id=1052976449]
+custom_minimum_size = Vector2(50, 31)
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
+text = "OK"
