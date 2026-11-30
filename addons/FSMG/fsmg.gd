@@ -3,8 +3,6 @@ extends EditorPlugin
 
 var dock: EditorDock
 
-const AUTOLOAD_NAME = "FSMG_InputManager"
-
 
 func _enter_tree() -> void:
 	var dock_scene = preload("res://addons/FSMG/fsmg_dock.tscn").instantiate()

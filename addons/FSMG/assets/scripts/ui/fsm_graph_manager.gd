@@ -2,13 +2,12 @@
 extends GraphEdit
 
 @export_category("References")
-@export var _input_manager: FSMG_InputManager
 @export var _graph_context_menu: GraphContextMenu
 @export var _state_context_menu: NodeContextMenu
 
 @export var _rename_state_popup: RenameNodePopup
 
-const _state_node_prefab = preload("res://addons/FSMG/prefabs/state_node.tscn")
+const _state_node_prefab = preload("res://addons/FSMG/assets/prefabs/state_node.tscn")
 
 # State
 var selected_node: GraphNode
@@ -18,20 +17,9 @@ var selected_node: GraphNode
 
 
 func _ready() -> void:
-	_setup_input_listeners()
 	_setup_graph_context_menu()
 	_setup_node_context_menu()
 	_rename_state_popup.on_ok_btn_pressed(_rename_state)
-
-
-func _exit_tree() -> void:
-	_unsubscribe_signals()
-
-
-func _setup_input_listeners() -> void:
-	_input_manager.on_left_click.connect(_handle_left_click)
-	_input_manager.on_right_click.connect(_handle_right_click)
-	_input_manager.on_f2_pressed.connect(_handle_f2)
 
 
 func _setup_graph_context_menu() -> void:
@@ -40,22 +28,8 @@ func _setup_graph_context_menu() -> void:
 
 func _setup_node_context_menu() -> void:
 	_state_context_menu._on_rename_state_btn_pressed(_open_rename_state_pupup)
-	_state_context_menu._on_remove_state_btn_pressed(_remove_state)
+	_state_context_menu._on_remove_state_btn_pressed(_delete_state)
 
-
-func _unsubscribe_signals() -> void:
-	if not _input_manager:
-		return
-		
-	if _input_manager.on_left_click.is_connected(_handle_left_click):
-		_input_manager.on_left_click.disconnect(_handle_left_click)
-
-	if _input_manager.on_right_click.is_connected(_handle_right_click):
-		_input_manager.on_right_click.disconnect(_handle_right_click)
-
-	if _input_manager.on_f2_pressed.is_connected(_handle_f2):
-		_input_manager.on_f2_pressed.disconnect(_handle_f2)
-	
 
 #endregion
 
@@ -63,32 +37,38 @@ func _unsubscribe_signals() -> void:
 #region Input
 
 
-func _handle_f2(event: InputEventKey) -> void:
-	if selected_node:
-		_open_rename_state_pupup()
+func _gui_input(event: InputEvent) -> void:
+	print("get_viewport().gui_get_hovered_control(): ", get_viewport().gui_get_hovered_control())
+	# Mouse Events
+	if event is InputEventMouseButton and event.is_pressed():
+		if _clicked_rename_state_popup():
+			return
+		_rename_state_popup.close()
 
+		# Left Click
+		if event.button_index == MouseButton.MOUSE_BUTTON_LEFT:
+			_close_graph_cm()
+			_close_state_cm()
+			_check_selected_node()
 
-func _handle_left_click(event: InputEventMouseButton) -> void:
-	_try_close_rename_popup()
+			if _clicked_graph_node_label() and event.double_click:
+				_open_rename_state_pupup()
+		# Right Click
+		elif event.button_index == MouseButton.MOUSE_BUTTON_RIGHT:
+			if _clicked_graph_edit():
+				_close_state_cm()
+				_graph_context_menu.open(_get_mouse_pos())
+			elif _clicked_graph_node() or _clicked_graph_node_label():
+				_close_graph_cm()
+				_state_context_menu.open(_get_mouse_pos())
+				selected_node.selected = true
 
-	_close_graph_cm()
-	_close_state_cm()
-	_check_selected_node()
-
-	if _clicked_graph_node_label() and event.double_click:
-		_open_rename_state_pupup()
-
-
-func _handle_right_click(event: InputEventMouseButton) -> void:
-	_try_close_rename_popup()
-
-	if _clicked_graph_edit():
-		_close_state_cm()
-		_graph_context_menu.open(_get_mouse_pos())
-	elif _clicked_graph_node() or _clicked_graph_node_label():
-		_close_graph_cm()
-		_state_context_menu.open(_get_mouse_pos())
-		selected_node.selected = true
+	# Keyboard events
+	elif event is InputEventKey and event.is_pressed():
+		if event.keycode == KEY_F2 and selected_node:
+			_open_rename_state_pupup()
+		elif event.keycode == KEY_DELETE and selected_node:
+			_delete_state()
 
 
 #endregion
@@ -105,7 +85,7 @@ func _add_state() -> void:
 	node_instance.position_offset = (local_menu_pos + scroll_offset) / zoom
 
 
-func _remove_state() -> void:
+func _delete_state() -> void:
 	if selected_node:
 		selected_node.queue_free()
 
@@ -125,11 +105,6 @@ func _open_rename_state_pupup() -> void:
 	_rename_state_popup.open(offset_pos)
 
 
-func _try_close_rename_popup() -> void:
-	if _clicked_rename_state_popup():
-		return
-	_rename_state_popup.close()
-
 func _close_graph_cm() -> void:
 	if _graph_context_menu.is_open:
 		_graph_context_menu.close()
@@ -138,6 +113,25 @@ func _close_graph_cm() -> void:
 func _close_state_cm() -> void:
 	if _state_context_menu.is_open:
 		_state_context_menu.close()
+
+
+func _on_connection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> void:
+	if from_node != to_node and from_port == to_port:
+		connect_node(from_node, from_port, to_node, to_port)
+
+
+func _on_disconnection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> void:
+	disconnect_node(from_node, from_port, to_node, to_port)
+
+
+func _on_node_selected(node: Node) -> void:
+	selected_node = node
+
+
+func _on_node_deselected(node: Node) -> void:
+	if selected_node == node:
+		selected_node = null
+
 
 #endregion
 
@@ -150,14 +144,6 @@ func _check_selected_node() -> void:
 		selected_node = null
 	else:
 		selected_node
-
-
-func _left_click_pressed(event: InputEventMouseButton) -> bool:
-	return event.button_index == MouseButton.MOUSE_BUTTON_LEFT
-
-
-func _right_click_pressed(event: InputEventMouseButton) -> bool:
-	return event.button_index == MouseButton.MOUSE_BUTTON_RIGHT
 
 
 func _clicked_graph_edit() -> bool:

@@ -1,11 +1,17 @@
 [gd_scene format=3 uid="uid://cw57ydw7p3ibh"]
 
-[ext_resource type="Script" uid="uid://dd4sqwjolike2" path="res://addons/FSMG/scripts/ui/graph_control.gd" id="1_3ly36"]
-[ext_resource type="Script" uid="uid://bylhmwjr6goe0" path="res://addons/FSMG/scripts/ui/graph_context_menu.gd" id="2_ctt8m"]
-[ext_resource type="Texture2D" uid="uid://mdhw4hug7dp7" path="res://icon.svg" id="2_s2k2n"]
-[ext_resource type="Script" uid="uid://btfd5yrtwt6ad" path="res://addons/FSMG/scripts/ui/node_context_menu.gd" id="4_07g3k"]
-[ext_resource type="Script" uid="uid://dq7hbstcie5gf" path="res://addons/FSMG/scripts/ui/rename_node_popup.gd" id="5_1rgqu"]
-[ext_resource type="Script" uid="uid://cyoc427glfyoq" path="res://addons/FSMG/scripts/fsmg_input_manager.gd" id="6_por11"]
+[ext_resource type="Script" uid="uid://co3tydqyjjx00" path="res://addons/FSMG/assets/scripts/ui/fsm_graph_manager.gd" id="1_1rgqu"]
+[ext_resource type="Script" uid="uid://bylhmwjr6goe0" path="res://addons/FSMG/assets/scripts/ui/graph_context_menu.gd" id="2_ctt8m"]
+[ext_resource type="Theme" uid="uid://8efyjp2hci8w" path="res://addons/FSMG/assets/theme/context_menu_theme.tres" id="2_por11"]
+[ext_resource type="Script" uid="uid://btfd5yrtwt6ad" path="res://addons/FSMG/assets/scripts/ui/node_context_menu.gd" id="4_07g3k"]
+[ext_resource type="Script" uid="uid://dq7hbstcie5gf" path="res://addons/FSMG/assets/scripts/ui/rename_node_popup.gd" id="5_1rgqu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sui7u"]
+bg_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="FsmgDock" type="Control" unique_id=661020765]
 layout_mode = 3
@@ -15,10 +21,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="FSMG_InputManager" type="Node" parent="." unique_id=347698276]
-script = ExtResource("6_por11")
-
-[node name="GraphEdit" type="GraphEdit" parent="." unique_id=1061260968 node_paths=PackedStringArray("_input_manager", "_graph_context_menu", "_state_context_menu", "_rename_state_popup")]
+[node name="GraphEdit" type="GraphEdit" parent="." unique_id=1061260968 node_paths=PackedStringArray("_graph_context_menu", "_state_context_menu", "_rename_state_popup")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,68 +30,80 @@ grow_horizontal = 2
 grow_vertical = 2
 grid_pattern = 1
 show_arrange_button = false
-script = ExtResource("1_3ly36")
-_input_manager = NodePath("../FSMG_InputManager")
+script = ExtResource("1_1rgqu")
 _graph_context_menu = NodePath("../GraphContextMenu")
 _state_context_menu = NodePath("../StateContextMenu")
 _rename_state_popup = NodePath("../RenameStatePopup")
 
 [node name="GraphContextMenu" type="PanelContainer" parent="." unique_id=1445639459 node_paths=PackedStringArray("add_state_btn")]
-visible = false
 layout_mode = 0
-offset_right = 130.0
-offset_bottom = 58.0
+offset_top = 124.0
+offset_right = 140.0
+offset_bottom = 184.0
+theme = ExtResource("2_por11")
+theme_override_styles/panel = SubResource("StyleBoxFlat_sui7u")
 script = ExtResource("2_ctt8m")
 add_state_btn = NodePath("ContextMenu/AddStateBtn")
 
 [node name="ContextMenu" type="VBoxContainer" parent="GraphContextMenu" unique_id=31037163]
 layout_mode = 2
+theme_override_constants/separation = 0
 
 [node name="Label" type="Label" parent="GraphContextMenu/ContextMenu" unique_id=808868542]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+size_flags_vertical = 6
 text = "Graph Actions"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="AddStateBtn" type="Button" parent="GraphContextMenu/ContextMenu" unique_id=819673454]
 layout_mode = 2
+size_flags_vertical = 3
 text = "New State"
-icon = ExtResource("2_s2k2n")
-expand_icon = true
+alignment = 0
 
 [node name="StateContextMenu" type="PanelContainer" parent="." unique_id=1214776653 node_paths=PackedStringArray("rename_state_btn", "remove_state_btn")]
-visible = false
 layout_mode = 0
-offset_right = 130.0
-offset_bottom = 93.0
+offset_left = 289.0
+offset_right = 429.0
+offset_bottom = 100.0
+theme = ExtResource("2_por11")
+theme_override_styles/panel = SubResource("StyleBoxFlat_sui7u")
 script = ExtResource("4_07g3k")
 rename_state_btn = NodePath("ContextMenu/RenameStateBtn")
 remove_state_btn = NodePath("ContextMenu/RemoveStateBtn")
 
 [node name="ContextMenu" type="VBoxContainer" parent="StateContextMenu" unique_id=1143817334]
 layout_mode = 2
+theme_override_constants/separation = 0
 
 [node name="Label" type="Label" parent="StateContextMenu/ContextMenu" unique_id=1524098575]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
-text = "Node Actions"
+size_flags_vertical = 1
+text = "State Actions"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="RenameStateBtn" type="Button" parent="StateContextMenu/ContextMenu" unique_id=1212826784]
 layout_mode = 2
+size_flags_vertical = 3
 text = "Rename State"
-icon = ExtResource("2_s2k2n")
-expand_icon = true
+alignment = 0
 
 [node name="RemoveStateBtn" type="Button" parent="StateContextMenu/ContextMenu" unique_id=503998142]
 layout_mode = 2
-text = "Remove State"
-icon = ExtResource("2_s2k2n")
-expand_icon = true
+size_flags_vertical = 3
+text = "Delete State"
+alignment = 0
 
 [node name="RenameStatePopup" type="PanelContainer" parent="." unique_id=1158705461 node_paths=PackedStringArray("_line_edit", "_ok_btn")]
-visible = false
 layout_mode = 0
+offset_top = 62.0
 offset_right = 210.0
-offset_bottom = 40.0
+offset_bottom = 102.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_sui7u")
 script = ExtResource("5_1rgqu")
 _line_edit = NodePath("HBox/LineEdit")
 _ok_btn = NodePath("HBox/OkBtn")
@@ -109,3 +124,8 @@ custom_minimum_size = Vector2(50, 31)
 custom_maximum_size = Vector2(-1, 40)
 layout_mode = 2
 text = "OK"
+
+[connection signal="connection_request" from="GraphEdit" to="GraphEdit" method="_on_connection_request"]
+[connection signal="disconnection_request" from="GraphEdit" to="GraphEdit" method="_on_disconnection_request"]
+[connection signal="node_deselected" from="GraphEdit" to="GraphEdit" method="_on_node_deselected"]
+[connection signal="node_selected" from="GraphEdit" to="GraphEdit" method="_on_node_selected"]

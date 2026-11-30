@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bs813r8wk608v"]
+
+[ext_resource type="Script" uid="uid://d1muc5qebrmp0" path="res://addons/FSMG/assets/scripts/ui/state_node.gd" id="1_5bele"]
+
+[node name="StateNode" type="GraphNode" unique_id=1043667131 node_paths=PackedStringArray("editor_resource_picker")]
+custom_minimum_size = Vector2(200, 100)
+offset_top = -1.0
+offset_right = 150.0
+offset_bottom = 99.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+resizable = true
+title = "NewState"
+slot/0/left_enabled = false
+slot/0/left_type = 0
+slot/0/left_color = Color(1, 1, 1, 1)
+slot/0/left_icon = null
+slot/0/right_enabled = false
+slot/0/right_type = 0
+slot/0/right_color = Color(1, 1, 1, 1)
+slot/0/right_icon = null
+slot/0/draw_stylebox = true
+script = ExtResource("1_5bele")
+editor_resource_picker = NodePath("EditorResourcePicker")
+
+[node name="EditorResourcePicker" type="EditorResourcePicker" parent="." unique_id=861681263]
+layout_mode = 2
+base_type = "IState"
+
+[connection signal="resource_changed" from="EditorResourcePicker" to="." method="_on_editor_resource_picker_resource_changed"]
