@@ -10,7 +10,7 @@ extends GraphEdit
 const _state_node_prefab = preload("res://addons/FSMG/assets/prefabs/state_node.tscn")
 
 # State
-var selected_node: GraphNode
+var selected_node: StateNode
 
 
 #region Set-Up
@@ -23,12 +23,12 @@ func _ready() -> void:
 
 
 func _setup_graph_context_menu() -> void:
-	_graph_context_menu._on_add_state_btn_pressed(_add_state)
+	_graph_context_menu._on_add_state_btn_pressed(_add_state_node)
 
 
 func _setup_node_context_menu() -> void:
 	_state_context_menu._on_rename_state_btn_pressed(_open_rename_state_pupup)
-	_state_context_menu._on_remove_state_btn_pressed(_delete_state)
+	_state_context_menu._on_remove_state_btn_pressed(_delete_state_node)
 
 
 #endregion
@@ -38,7 +38,6 @@ func _setup_node_context_menu() -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
-	print("get_viewport().gui_get_hovered_control(): ", get_viewport().gui_get_hovered_control())
 	# Mouse Events
 	if event is InputEventMouseButton and event.is_pressed():
 		if _clicked_rename_state_popup():
@@ -68,7 +67,7 @@ func _gui_input(event: InputEvent) -> void:
 		if event.keycode == KEY_F2 and selected_node:
 			_open_rename_state_pupup()
 		elif event.keycode == KEY_DELETE and selected_node:
-			_delete_state()
+			_delete_state_node()
 
 
 #endregion
@@ -77,17 +76,35 @@ func _gui_input(event: InputEvent) -> void:
 #region UI Actions
 
 
-func _add_state() -> void:
-	var node_instance: GraphNode = _state_node_prefab.instantiate()
-	add_child(node_instance)
+func _add_state_node() -> void:
+	var state_node_instance: StateNode = _state_node_prefab.instantiate()
+	add_child(state_node_instance)
 
 	var local_menu_pos: Vector2 = _graph_context_menu.global_position - global_position
-	node_instance.position_offset = (local_menu_pos + scroll_offset) / zoom
+	state_node_instance.position_offset = (local_menu_pos + scroll_offset) / zoom
+
+	state_node_instance.transitions_reindexed.connect(_on_state_transitions_reindexed)
 
 
-func _delete_state() -> void:
+func _delete_state_node() -> void:
 	if selected_node:
 		selected_node.queue_free()
+		selected_node.transitions_reindexed.disconnect(_on_state_transitions_reindexed)
+
+
+func _on_state_transitions_reindexed(node: StateNode, deleted_slot: int):
+	var new_conns: Array[Dictionary] = []
+	for conn in get_connection_list():
+		if conn["from_node"] == node.name:
+			if conn["from_port"] == deleted_slot:
+				continue
+
+			if conn["from_port"] > deleted_slot:
+				conn["from_port"] -= 1
+
+		new_conns.append(conn)
+
+	set_connections(new_conns)
 
 
 func _rename_state() -> void:
@@ -116,7 +133,7 @@ func _close_state_cm() -> void:
 
 
 func _on_connection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> void:
-	if from_node != to_node and from_port == to_port:
+	if from_node != to_node:
 		connect_node(from_node, from_port, to_node, to_port)
 
 

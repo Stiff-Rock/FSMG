@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="BaseAction" format=3 uid="uid://bsin184cjxrif"]
+
+[ext_resource type="Script" uid="uid://cqjlmq1e8wgvi" path="res://addons/FSMG/assets/scripts/state_machine/base_action.gd" id="1_dmo0t"]
+
+[resource]
+script = ExtResource("1_dmo0t")
+metadata/_custom_type_script = "uid://cqjlmq1e8wgvi"
