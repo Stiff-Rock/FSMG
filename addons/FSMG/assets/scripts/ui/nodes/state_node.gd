@@ -45,6 +45,16 @@ func delete_transition(port_index: int, to_state: BaseState) -> void:
 			break
 
 
+func _delete_all_transitions_from_action(deleted_action_field: ActionField) -> void:
+	for deleted_transition in deleted_action_field.transitions:
+		state.transitions.erase(deleted_transition)
+
+
+func delete() -> void:
+	state.transitions.clear()
+	queue_free()
+
+
 #region Events
 
 
@@ -101,6 +111,14 @@ func _delete_action_field(action_field: ActionField) -> void:
 	action_field.queue_free()
 	reset_size()
 
+	_delete_all_transitions_from_action(action_field)
+
+	_reindex_action_fields(deleted_index)
+
+	_toggle_action_placeholder()
+
+
+func _reindex_action_fields(deleted_index: int) -> void:
 	# Re-index action fields that where positioned after the deleted one
 	for i in range(deleted_index, _place_holder_label.get_index()):
 		var old_slot: int = i + 1
@@ -117,8 +135,6 @@ func _delete_action_field(action_field: ActionField) -> void:
 	var slot_index_offset = 2
 	var deleted_slot = deleted_index - slot_index_offset
 	actions_reindexed.emit(self, deleted_slot)
-
-	_toggle_action_placeholder()
 
 
 #endregion

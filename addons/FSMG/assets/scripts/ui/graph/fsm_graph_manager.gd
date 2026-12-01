@@ -88,8 +88,19 @@ func _add_state_node() -> void:
 
 func _delete_state_node() -> void:
 	if selected_node:
-		selected_node.queue_free()
+		_delete_transitions_to_state(selected_node)
+		selected_node.delete()
 		selected_node.actions_reindexed.disconnect(_on_state_transitions_reindexed)
+
+
+func _delete_transitions_to_state(state_node: StateNode) -> void:
+	var new_conns: Array[Dictionary] = []
+	for conn in get_connection_list():
+		if conn["to_node"] == state_node.name:
+			_get_state_node(conn["from_node"]).delete_transition(conn["from_port"], state_node.state)
+			continue
+		new_conns.append(conn)
+	set_connections(new_conns)
 
 
 func _on_state_transitions_reindexed(node: StateNode, deleted_slot: int):
@@ -205,5 +216,5 @@ func _get_mouse_pos() -> Vector2:
 func _get_state_node(node_name: StringName) -> StateNode:
 	return get_node_or_null(NodePath(String(node_name))) as StateNode
 
-	
+
 #endregion
