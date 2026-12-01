@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BaseState" format=3 uid="uid://dg8mfhvnvicy2"]
+
+[ext_resource type="Script" uid="uid://bbqo2kwtlw6jj" path="res://addons/FSMG/assets/scripts/state_machine/base_state.gd" id="1_gyrp8"]
+[ext_resource type="Script" uid="uid://cvovy2g5ukq7h" path="res://addons/FSMG/assets/scripts/state_machine/transition.gd" id="2_wewnd"]
+
+[resource]
+resource_name = "AttackState"
+script = ExtResource("1_gyrp8")
+metadata/_custom_type_script = "uid://bbqo2kwtlw6jj"

@@ -141,15 +141,15 @@ text = "None"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AddTransitionBtnContainer" type="MarginContainer" parent="." unique_id=570940534]
+[node name="AddActionBtnContainer" type="MarginContainer" parent="." unique_id=570940534]
 layout_mode = 2
 theme_override_constants/margin_top = 10
 
-[node name="AddTransitionBtn" type="Button" parent="AddTransitionBtnContainer" unique_id=232816115]
+[node name="AddActionBtn" type="Button" parent="AddActionBtnContainer" unique_id=232816115]
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_5bele")
-text = "New transition
+text = "New action
 "
 
-[connection signal="resource_changed" from="PickerPanelContainer/Container/VBoxContainer/EditorResourcePicker" to="." method="_on_editor_resource_picker_resource_changed"]
-[connection signal="pressed" from="AddTransitionBtnContainer/AddTransitionBtn" to="." method="_on_add_transition_btn_pressed"]
+[connection signal="resource_changed" from="PickerPanelContainer/Container/VBoxContainer/EditorResourcePicker" to="." method="_on_state_resource_changed"]
+[connection signal="pressed" from="AddActionBtnContainer/AddActionBtn" to="." method="_on_add_transition_btn_pressed"]
