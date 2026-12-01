@@ -3,15 +3,19 @@ extends Node
 class_name TransitionField
 
 @export_category("Own References")
-@export var resource_picker: EditorResourcePicker
-@export var delete_btn: Button
+@export var _resource_picker: EditorResourcePicker
+@export var _delete_btn: Button
 
 signal on_changed(transition_field: TransitionField)
 signal on_delete(transition_field: TransitionField)
 
 
 func set_action_resource(action_resource: BaseAction) -> void:
-	pass
+	_resource_picker.edited_resource = action_resource
+
+
+func _on_editor_resource_picker_resource_changed(resource: Resource) -> void:
+	on_changed.emit(self)
 
 
 func _on_delete_btn_pressed() -> void:

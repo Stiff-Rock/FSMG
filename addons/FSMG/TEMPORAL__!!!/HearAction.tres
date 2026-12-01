@@ -3,5 +3,6 @@
 [ext_resource type="Script" uid="uid://cqjlmq1e8wgvi" path="res://addons/FSMG/assets/scripts/state_machine/base_action.gd" id="1_dmo0t"]
 
 [resource]
+resource_name = "HearAction"
 script = ExtResource("1_dmo0t")
 metadata/_custom_type_script = "uid://cqjlmq1e8wgvi"

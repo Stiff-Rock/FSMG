@@ -47,6 +47,7 @@ func _on_add_transition_btn_pressed() -> void:
 
 func _add_transition_field(transition: Transition) -> void:
 	var transition_field: TransitionField = _transition_field_prefab.instantiate() as TransitionField
+	transition_field.name = "TransitionField(%s)" % _transition_fields.size()
 
 	transition_field.on_changed.connect(func(x): print("TRANSITION FIELD CHANGED: ", x))
 	transition_field.on_delete.connect(_delete_transition_field)
@@ -57,28 +58,37 @@ func _add_transition_field(transition: Transition) -> void:
 	_transition_fields.append(transition_field)
 	add_child(transition_field)
 
-	var index: int = _get_last_transition_field_index()
+	var index: int = _place_holder_label.get_index()
 	move_child(transition_field, index)
-	set_slot(index - 1, false, 0, slot_color, true, 0, slot_color)
+	set_slot(index, false, 0, slot_color, true, 0, slot_color)
 
 	_toggle_transition_placeholder()
 
-# TODO: TRANSITION LINES DRAW INCORRECTLY AFTER CHANGING ZOOM
+
 func _delete_transition_field(transition_field: TransitionField) -> void:
-	var deleted_index: int = transition_field.get_index() - 1
+	var deleted_index: int = transition_field.get_index()
 	clear_slot(deleted_index)
 	_transition_fields.erase(transition_field)
 	remove_child(transition_field)
 	transition_field.queue_free()
+	reset_size()
 
-	for i in range(deleted_index, _get_last_transition_field_index()):
-		var old_slot: int = i
+	# Re-index transition fields that where positioned after the deleted one
+	for i in range(deleted_index, _place_holder_label.get_index()):
+		var old_slot: int = i + 1
 		var new_slot: int = i
-		
 		clear_slot(old_slot)
 		set_slot(new_slot, false, 0, slot_color, true, 0, slot_color)
 
-	transitions_reindexed.emit(self, deleted_index)
+	# SELF NOTE: Slots in the connection map are indexed based on the ports that ARE actually active
+	# --GraphNodeExample--
+	# element_1 -> slot (index 0)
+	# element_2 -> no slot
+	# element_3 -> slot (index 1)
+
+	var slot_index_offset = 2
+	var deleted_slot = deleted_index - slot_index_offset
+	transitions_reindexed.emit(self, deleted_slot)
 
 	_toggle_transition_placeholder()
 
@@ -98,10 +108,6 @@ func _default_if_empty(str: String, default: String) -> String:
 
 func _toggle_transition_placeholder() -> void:
 	_place_holder_label.visible = _transition_fields.size() <= 0
-
-
-func _get_last_transition_field_index() -> int:
-	return get_child_count() - 2
 
 
 #endregion

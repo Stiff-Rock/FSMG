@@ -98,8 +98,7 @@ func _on_state_transitions_reindexed(node: StateNode, deleted_slot: int):
 		if conn["from_node"] == node.name:
 			if conn["from_port"] == deleted_slot:
 				continue
-
-			if conn["from_port"] > deleted_slot:
+			elif conn["from_port"] > deleted_slot:
 				conn["from_port"] -= 1
 
 		new_conns.append(conn)

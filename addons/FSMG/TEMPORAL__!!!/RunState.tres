@@ -20,6 +20,7 @@ next_state = SubResource("Resource_pl3h0")
 metadata/_custom_type_script = "uid://cvovy2g5ukq7h"
 
 [resource]
+resource_name = "RunState"
 script = ExtResource("1_df3y6")
 transitions = Array[ExtResource("2_cemlu")]([SubResource("Resource_yc4qk")])
 metadata/_custom_type_script = "uid://bbqo2kwtlw6jj"

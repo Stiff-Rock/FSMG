@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bs813r8wk608v"]
 
-[ext_resource type="Script" uid="uid://dfumldw4i4306" path="res://addons/FSMG/test_node.gd" id="1_5bele"]
+[ext_resource type="Script" uid="uid://d1muc5qebrmp0" path="res://addons/FSMG/assets/scripts/ui/nodes/state_node.gd" id="1_5bele"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ai7xl"]
 content_margin_left = 18.0
@@ -52,13 +52,11 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="StateNode" type="GraphNode" unique_id=1043667131]
+[node name="StateNode" type="GraphNode" unique_id=1043667131 node_paths=PackedStringArray("_editor_resource_picker", "_place_holder_label")]
 custom_minimum_size = Vector2(300, 0)
 offset_top = -1.0
 offset_right = 200.0
 offset_bottom = 85.0
-pivot_offset_ratio = Vector2(0.5, 0.5)
-size_flags_vertical = 3
 theme_override_constants/separation = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ai7xl")
 title = "NewState"
@@ -99,6 +97,8 @@ slot/3/right_color = Color(1, 1, 1, 1)
 slot/3/right_icon = null
 slot/3/draw_stylebox = true
 script = ExtResource("1_5bele")
+_editor_resource_picker = NodePath("PickerPanelContainer/Container/VBoxContainer/EditorResourcePicker")
+_place_holder_label = NodePath("PlaceHolderLabel")
 
 [node name="PickerPanelContainer" type="MarginContainer" parent="." unique_id=375511960]
 layout_mode = 2

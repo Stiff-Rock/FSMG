@@ -12,6 +12,7 @@ var is_open: bool = false
 func _ready() -> void:
 	visible = false
 
+
 func _on_add_state_btn_pressed(callback: Callable):
 	add_state_btn.pressed.connect(_add_callback(callback))
 
