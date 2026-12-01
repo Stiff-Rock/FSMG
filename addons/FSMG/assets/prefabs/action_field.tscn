@@ -13,12 +13,13 @@ corner_detail = 5
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1nu4y"]
 
-[node name="ActionField" type="PanelContainer" unique_id=1057136828 node_paths=PackedStringArray("_resource_picker", "_delete_btn")]
+[node name="ActionField" type="PanelContainer" unique_id=1057136828 node_paths=PackedStringArray("_resource_picker", "_condition_check_box", "_delete_btn")]
 offset_right = 149.0
 offset_bottom = 31.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ln365")
 script = ExtResource("1_el2nj")
 _resource_picker = NodePath("MarginContainer/Hbox/EditorResourcePicker")
+_condition_check_box = NodePath("MarginContainer/Hbox/ConditionCheckBox")
 _delete_btn = NodePath("MarginContainer/Hbox/DeleteBtn")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=286245690]

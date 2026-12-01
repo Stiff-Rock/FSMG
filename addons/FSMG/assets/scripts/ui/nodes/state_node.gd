@@ -29,9 +29,12 @@ func add_transition(port_index: int, to_state: BaseState) -> void:
 
 	var new_transition: Transition = Transition.new()
 	new_transition.action = _get_action_resource(port_index)
+	new_transition.resource_name = new_transition.action.resource_name
 	new_transition.condition = false
 	new_transition.next_state = to_state
-	state.transitions.append(new_transition)
+
+	_append_transition(new_transition)
+
 	_get_action_field(port_index).transitions.append(new_transition)
 
 
@@ -41,18 +44,8 @@ func delete_transition(port_index: int, to_state: BaseState) -> void:
 
 	for transition in state.transitions:
 		if transition.action == action and transition.condition == condition and transition.next_state == to_state:
-			state.transitions.erase(transition)
+			_delete_transition(transition)
 			break
-
-
-func _delete_all_transitions_from_action(deleted_action_field: ActionField) -> void:
-	for deleted_transition in deleted_action_field.transitions:
-		state.transitions.erase(deleted_transition)
-
-
-func delete() -> void:
-	state.transitions.clear()
-	queue_free()
 
 
 #region Events
@@ -165,4 +158,28 @@ func _get_action_resource(port_index: int) -> BaseAction:
 	return _get_action_field(port_index).action
 
 
+func _delete_all_transitions_from_action(deleted_action_field: ActionField) -> void:
+	for deleted_transition in deleted_action_field.transitions:
+		_delete_transition(deleted_transition)
+
+
+func _append_transition(new_transition: Transition):
+	var new_transitions: Array[Transition] = []
+	new_transitions.assign(state.transitions)
+	new_transitions.append(new_transition)
+	state.transitions = new_transitions
+
+
+func _delete_transition(transition: Transition):
+	var new_transitions: Array[Transition] = []
+	new_transitions.assign(state.transitions)
+	new_transitions.erase(transition)
+	state.transitions = new_transitions
+
+
 #endregion
+
+
+func delete() -> void:
+	state.transitions = []
+	queue_free()
