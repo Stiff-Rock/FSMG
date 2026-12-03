@@ -34,6 +34,9 @@ func _setup_node_context_menu() -> void:
 #endregion
 
 
+# TODO: Guardar el gráfico a un archivo resource
+# TODO: Suscribirse al changed() de los resources para detectar cambios externos en el gráfico
+
 #region Input
 
 
@@ -73,7 +76,18 @@ func _gui_input(event: InputEvent) -> void:
 #endregion
 
 
-#region UI Actions
+#region Events
+
+
+func on_state_node_resource_changed():
+	pass
+
+
+func on_state_node_action_resource_changed():
+	pass
+
+
+#endregion
 
 
 func _add_state_node() -> void:
@@ -101,6 +115,9 @@ func _delete_transitions_to_state(state_node: StateNode) -> void:
 			continue
 		new_conns.append(conn)
 	set_connections(new_conns)
+
+
+#region UI Actions
 
 
 func _on_state_transitions_reindexed(node: StateNode, deleted_slot: int):

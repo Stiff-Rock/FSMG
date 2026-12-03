@@ -33,9 +33,7 @@ func add_transition(port_index: int, to_state: BaseState) -> void:
 	new_transition.condition = false
 	new_transition.next_state = to_state
 
-	_append_transition(new_transition)
-
-	_get_action_field(port_index).transitions.append(new_transition)
+	_append_transition(new_transition, _get_action_field(port_index))
 
 
 func delete_transition(port_index: int, to_state: BaseState) -> void:
@@ -44,7 +42,7 @@ func delete_transition(port_index: int, to_state: BaseState) -> void:
 
 	for transition in state.transitions:
 		if transition.action == action and transition.condition == condition and transition.next_state == to_state:
-			_delete_transition(transition)
+			_get_action_field(port_index).delete_transition(transition)
 			break
 
 
@@ -79,7 +77,7 @@ func _on_add_transition_btn_pressed() -> void:
 func _add_action_field(transition: Transition) -> void:
 	var action_field: ActionField = _action_field_prefab.instantiate() as ActionField
 
-	action_field.on_action_resource_changed.connect(func(x): print("ACTIONFIELD ACTION_RESOURCE CHANGED: ", x))
+	action_field.on_action_picker_resource_changed.connect(func(x): print("ACTIONFIELD ACTION_RESOURCE CHANGED: ", x))
 	action_field.on_delete.connect(_delete_action_field)
 
 	if transition:
@@ -158,16 +156,13 @@ func _get_action_resource(port_index: int) -> BaseAction:
 	return _get_action_field(port_index).action
 
 
-func _delete_all_transitions_from_action(deleted_action_field: ActionField) -> void:
-	for deleted_transition in deleted_action_field.transitions:
-		_delete_transition(deleted_transition)
-
-
-func _append_transition(new_transition: Transition):
+func _append_transition(new_transition: Transition, action_field: ActionField):
 	var new_transitions: Array[Transition] = []
 	new_transitions.assign(state.transitions)
 	new_transitions.append(new_transition)
 	state.transitions = new_transitions
+
+	action_field.add_transition(new_transition)
 
 
 func _delete_transition(transition: Transition):
@@ -175,6 +170,11 @@ func _delete_transition(transition: Transition):
 	new_transitions.assign(state.transitions)
 	new_transitions.erase(transition)
 	state.transitions = new_transitions
+
+
+func _delete_all_transitions_from_action(deleted_action_field: ActionField) -> void:
+	for deleted_transition in deleted_action_field.transitions:
+		_delete_transition(deleted_transition)
 
 
 #endregion
