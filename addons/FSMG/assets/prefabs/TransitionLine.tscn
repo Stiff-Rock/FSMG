@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d4ktrmq2akfcv"]
+
+[ext_resource type="Script" uid="uid://f04ahh8mve45" path="res://addons/FSMG/assets/scripts/ui/graph/transition_line.gd" id="1_xh4kq"]
+
+[node name="TransitionLine" type="Control" unique_id=2008606350]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_xh4kq")
