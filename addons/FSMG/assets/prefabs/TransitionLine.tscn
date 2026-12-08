@@ -2,7 +2,59 @@
 
 [ext_resource type="Script" uid="uid://f04ahh8mve45" path="res://addons/FSMG/assets/scripts/ui/graph/transition_line.gd" id="1_xh4kq"]
 
-[node name="TransitionLine" type="Control" unique_id=2008606350]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xh4kq"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1148968, 0.11489681, 0.11489678, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_25iqh"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1148968, 0.11489681, 0.11489678, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[node name="TransitionLine" type="Control" unique_id=2008606350 node_paths=PackedStringArray("_label")]
 layout_mode = 3
 anchors_preset = 0
+mouse_default_cursor_shape = 2
 script = ExtResource("1_xh4kq")
+_arrow_width = 6.0
+_arrow_lenght = 10.0
+_label_y_offset = 11.0
+_label = NodePath("Label")
+
+[node name="Label" type="Label" parent="." unique_id=1108858169]
+layout_mode = 1
+offset_left = 190.49295
+offset_top = -32.49797
+offset_right = 269.49307
+offset_bottom = -10.497913
+rotation = 0.0026363318
+mouse_filter = 1
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_xh4kq")
+theme_override_styles/focus = SubResource("StyleBoxFlat_25iqh")
+text = "NewTransition"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

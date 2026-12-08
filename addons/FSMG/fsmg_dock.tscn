@@ -16,18 +16,18 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="GraphEdit" type="GraphEdit" parent="." unique_id=1061260968 node_paths=PackedStringArray("_graph_popup_menu", "_state_popup_menu", "_transition_popup_menu")]
+[node name="HSplitContainer" type="HSplitContainer" parent="." unique_id=887128008]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 7.0
-offset_top = -11.0
-offset_right = 7.0
-offset_bottom = -11.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="GraphEdit" type="GraphEdit" parent="HSplitContainer" unique_id=1061260968 node_paths=PackedStringArray("_graph_popup_menu", "_state_popup_menu", "_transition_popup_menu", "_transition_lines_container", "_custom_inspector")]
+layout_mode = 2
 size_flags_horizontal = 3
+scroll_offset = Vector2(-20, 0)
 grid_pattern = 1
 right_disconnects = true
 show_arrange_button = false
@@ -35,8 +35,10 @@ script = ExtResource("1_ctt8m")
 _graph_popup_menu = NodePath("GraphPopupMenu")
 _state_popup_menu = NodePath("StatePopupMenu")
 _transition_popup_menu = NodePath("TransitionPopupMenu")
+_transition_lines_container = NodePath("TransitionLinesContainer")
+_custom_inspector = NodePath("../CustomInspector")
 
-[node name="GraphPopupMenu" type="PopupMenu" parent="GraphEdit" unique_id=2075078114]
+[node name="GraphPopupMenu" type="PopupMenu" parent="HSplitContainer/GraphEdit" unique_id=2075078114]
 oversampling_override = 1.0
 title = "Graph Actions"
 size = Vector2i(130, 100)
@@ -46,7 +48,7 @@ item_0/text = "Add State"
 item_0/icon = ExtResource("1_s2k2n")
 item_0/id = 0
 
-[node name="StatePopupMenu" type="PopupMenu" parent="GraphEdit" unique_id=2109454729]
+[node name="StatePopupMenu" type="PopupMenu" parent="HSplitContainer/GraphEdit" unique_id=2109454729]
 oversampling_override = 1.0
 title = "State Actions"
 size = Vector2i(154, 100)
@@ -62,7 +64,7 @@ item_2/text = "Delete"
 item_2/icon = ExtResource("1_3ly36")
 item_2/id = 2
 
-[node name="TransitionPopupMenu" type="PopupMenu" parent="GraphEdit" unique_id=499534499]
+[node name="TransitionPopupMenu" type="PopupMenu" parent="HSplitContainer/GraphEdit" unique_id=499534499]
 oversampling_override = 1.0
 title = "Transition Actions"
 size = Vector2i(130, 100)
@@ -72,13 +74,19 @@ item_0/text = "Delete"
 item_0/icon = ExtResource("1_3ly36")
 item_0/id = 0
 
-[connection signal="connection_request" from="GraphEdit" to="GraphEdit" method="_on_connection_request"]
-[connection signal="delete_nodes_request" from="GraphEdit" to="GraphEdit" method="_on_delete_nodes_request"]
-[connection signal="disconnection_request" from="GraphEdit" to="GraphEdit" method="_on_disconnection_request"]
-[connection signal="gui_input" from="GraphEdit" to="GraphEdit" method="_on_gui_input"]
-[connection signal="node_deselected" from="GraphEdit" to="GraphEdit" method="_on_node_deselected"]
-[connection signal="node_selected" from="GraphEdit" to="GraphEdit" method="_on_node_selected"]
-[connection signal="popup_request" from="GraphEdit" to="GraphEdit" method="_on_popup_request"]
-[connection signal="id_pressed" from="GraphEdit/GraphPopupMenu" to="GraphEdit" method="_on_graph_popup_menu_id_pressed"]
-[connection signal="id_pressed" from="GraphEdit/StatePopupMenu" to="GraphEdit" method="_on_state_popup_menu_id_pressed"]
-[connection signal="id_pressed" from="GraphEdit/TransitionPopupMenu" to="GraphEdit" method="_on_transition_popup_menu_id_pressed"]
+[node name="TransitionLinesContainer" type="Control" parent="HSplitContainer/GraphEdit" unique_id=1397780800]
+layout_mode = 1
+anchors_preset = 0
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="CustomInspector" type="EditorInspector" parent="HSplitContainer" unique_id=2125870190]
+layout_mode = 2
+
+[connection signal="gui_input" from="HSplitContainer/GraphEdit" to="HSplitContainer/GraphEdit" method="_on_gui_input"]
+[connection signal="node_deselected" from="HSplitContainer/GraphEdit" to="HSplitContainer/GraphEdit" method="_on_node_deselected"]
+[connection signal="node_selected" from="HSplitContainer/GraphEdit" to="HSplitContainer/GraphEdit" method="_on_node_selected"]
+[connection signal="popup_request" from="HSplitContainer/GraphEdit" to="HSplitContainer/GraphEdit" method="_on_popup_request"]
+[connection signal="id_pressed" from="HSplitContainer/GraphEdit/GraphPopupMenu" to="HSplitContainer/GraphEdit" method="_on_graph_popup_menu_id_pressed"]
+[connection signal="id_pressed" from="HSplitContainer/GraphEdit/StatePopupMenu" to="HSplitContainer/GraphEdit" method="_on_state_popup_menu_id_pressed"]
+[connection signal="id_pressed" from="HSplitContainer/GraphEdit/TransitionPopupMenu" to="HSplitContainer/GraphEdit" method="_on_transition_popup_menu_id_pressed"]

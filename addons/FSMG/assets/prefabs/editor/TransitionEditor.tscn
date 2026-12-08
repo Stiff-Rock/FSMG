@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c053uhkrqw7db"]
+
+[node name="EditorVbox" type="VBoxContainer" unique_id=649962829]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 1148.0
+offset_bottom = 644.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BaseActionEditorProperty" type="EditorProperty" parent="." unique_id=2111262792]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+label = "Action"
+
+[node name="ActionConditionEditorProperty" type="EditorProperty" parent="." unique_id=1609634177]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+label = "Condition Value"
+checkable = true
+
+[node name="NextStateEditorProperty" type="EditorProperty" parent="." unique_id=1001415232]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+label = "Next State"
+
+[node name="TransitionEditorInspector" type="EditorInspector" parent="." unique_id=994364708]
+layout_mode = 2

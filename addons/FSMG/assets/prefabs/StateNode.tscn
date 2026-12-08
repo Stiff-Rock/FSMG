@@ -73,7 +73,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_311x4")
 [node name="HighlighPanel" type="Panel" parent="PanelContainer" unique_id=1141900818]
 visible = false
 layout_mode = 2
-mouse_filter = 1
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pdxh6")
 
 [node name="Content" type="MarginContainer" parent="PanelContainer" unique_id=432027302]
@@ -169,7 +169,6 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 1
 
-[connection signal="dragged" from="." to="." method="_on_dragged"]
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]
 [connection signal="node_deselected" from="." to="." method="_on_node_deselected"]
 [connection signal="node_selected" from="." to="." method="_on_node_selected"]

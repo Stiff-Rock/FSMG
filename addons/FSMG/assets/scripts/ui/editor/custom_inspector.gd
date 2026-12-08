@@ -1,16 +1,20 @@
+@tool
 extends EditorInspectorPlugin
 
 
-var TransitionEditor = preload("res://addons/FSMG/assets/prefabs/TransitionEditor.tscn")
+var TransitionEditor: PackedScene = preload("res://addons/FSMG/assets/prefabs/editor/TransitionEditor.tscn")
 
 
 func _can_handle(object: Object) -> bool:
-	return object is StateNode 
+	return object is TransitionLine 
 
 
 func _parse_property(object: Object, type: Variant.Type, name: String, hint_type: PropertyHint, hint_string: String, usage_flags: int, wide: bool) -> bool:
-	if object == BaseAction:
-		add_property_editor(name, TransitionEditor.new())
-		return true
+	if name == "transition":
+		var editor := TransitionEditor.instantiate()
+		if editor:
+			add_property_editor(name, editor)
+			return true
+		return false
 
-	return false
+	return true

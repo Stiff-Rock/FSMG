@@ -9,27 +9,19 @@ class_name StateNode
 @export var _highlight_panel: Panel
 
 
+signal left_clicked(node: StateNode)
+
+
 # State
-var _is_creating_transition: bool
+var transitions: Array[TransitionLine]
 
 
 func _ready() -> void:
-	_unhighlight()
+	unhighlight()
 
 
-func add_transition(transition_line: TransitionLine) -> void:
-	_is_creating_transition = true
-
-	transition_line.tree_exited.connect(func(): _is_creating_transition = false)
-	transition_line.linked_transition.connect(_finish_creating_transition)
-
-	add_child(transition_line)
-	transition_line.init(self)
-
-
-func link_transition(transition_line: TransitionLine) -> void:
-	add_child(transition_line)
-	transition_line.init(self)
+func add_transition(transition: TransitionLine) -> void:
+	pass
 
 
 func delete_transition() -> void:
@@ -51,14 +43,6 @@ func _rename() -> void:
 
 
 #region Events
-
-
-func _on_node_selected() -> void:
-	_highlight()
-
-
-func _on_node_deselected() -> void:
-	_unhighlight()
 
 
 func _on_editor_resource_picker_resource_changed(resource: Resource) -> void:
@@ -83,12 +67,10 @@ func _on_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
 		if event.button_index == MouseButton.MOUSE_BUTTON_RIGHT:
 			selected = true
-			(get_parent() as GraphEdit).show_state_popup(get_screen_position() + get_local_mouse_position())
+			_get_graph().show_state_popup(get_screen_position() + get_local_mouse_position())
 
 		if event.button_index == MouseButton.MOUSE_BUTTON_LEFT:
-			# TODO: SHOOT UP THE LEFT CLICKED EVENT AND THEN IF ITS MAKING A TRANSITION 
-			# (WHICH SHOULD BE A STATE TRACKED BY GRAPH MANAGER, NOT HERE), LINK IT AND FINISH
-			pass
+			left_clicked.emit(self)
 
 
 #endregion
@@ -97,11 +79,11 @@ func _on_gui_input(event: InputEvent) -> void:
 #region Helpers
 
 
-func _highlight() -> void:
+func highlight() -> void:
 	_highlight_panel.show()
 
 
-func _unhighlight() -> void:
+func unhighlight() -> void:
 	_highlight_panel.hide()
 
 
@@ -110,12 +92,11 @@ func _toggle_rename_ui(active: bool) -> void:
 	_rename_field.visible = active
 
 
+func _get_graph() -> GraphEdit:
+	return get_parent() as GraphEdit
+
+
 #endregion
-
-
-func _finish_creating_transition(transition_line: TransitionLine):
-	_is_creating_transition = false
-	transition_line.linked_transition.disconnect(_finish_creating_transition)
 
 
 func delete() -> void:
