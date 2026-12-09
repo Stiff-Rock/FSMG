@@ -57,6 +57,7 @@ func _on_state_name_gui_input(event: InputEvent) -> void:
 		var mouse_event = event as InputEventMouseButton
 		if mouse_event.button_index == MouseButton.MOUSE_BUTTON_LEFT and mouse_event.double_click:
 			start_rename()
+			accept_event()
 
 
 func _on_rename_btn_pressed() -> void:
@@ -68,6 +69,7 @@ func _on_gui_input(event: InputEvent) -> void:
 		if event.button_index == MouseButton.MOUSE_BUTTON_RIGHT:
 			selected = true
 			_get_graph().show_state_popup(get_screen_position() + get_local_mouse_position())
+			accept_event()
 
 		if event.button_index == MouseButton.MOUSE_BUTTON_LEFT:
 			left_clicked.emit(self)
@@ -92,8 +94,8 @@ func _toggle_rename_ui(active: bool) -> void:
 	_rename_field.visible = active
 
 
-func _get_graph() -> GraphEdit:
-	return get_parent() as GraphEdit
+func _get_graph() -> GraphManager:
+	return get_parent() as GraphManager
 
 
 #endregion
@@ -101,3 +103,4 @@ func _get_graph() -> GraphEdit:
 
 func delete() -> void:
 	queue_free()
+

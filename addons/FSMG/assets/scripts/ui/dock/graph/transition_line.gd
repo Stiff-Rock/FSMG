@@ -14,7 +14,7 @@ class_name TransitionLine
 
 @export_category("Own References")
 @export var _label: Label
-var _graph: GraphEdit
+var _graph: GraphManager
 
 
 signal left_clicked(transition_line: TransitionLine)
@@ -24,16 +24,20 @@ signal left_clicked(transition_line: TransitionLine)
 var _is_configured: bool
 var _current_color: Color
 
-@export var transition: Transition
+var transition: Transition
 var origin_state: StateNode
 var _destination_state: StateNode
+
+var _display_name: String = "NewTransition"
 
 var _arrow_polys: Array[PackedVector2Array] = []
 var _origin_pos: Vector2 = Vector2.ZERO
 var _destination_pos: Vector2 = Vector2.ZERO
 
+# TODO: IF STATE HAVE MULTIPLE TRANSITIONS TO THE SAME, IT OVERLAPS
 
 func _ready() -> void:
+	transition = Transition.new()
 	_current_color = _line_color
 	_label.reset_size()
 	_destination_pos = get_local_mouse_position()
@@ -83,6 +87,10 @@ func _on_gui_input(event: InputEvent) -> void:
 		if event.button_index == MouseButton.MOUSE_BUTTON_LEFT:
 			_select()
 
+	if event is InputEventKey and event.is_pressed():
+		if event.key_code == Key.KEY_F2:
+			pass # TODO: MAKE RENAME DISPLAYNAME
+
 
 func _has_point(point: Vector2) -> bool:
 	if not _is_configured:
@@ -112,7 +120,7 @@ func _exit_tree() -> void:
 
 
 # Actions
-func init(node: StateNode, graph: GraphEdit) -> void:
+func init(node: StateNode, graph: GraphManager) -> void:
 	origin_state = node
 	_connect_node_redraw_signals(node)
 
@@ -166,7 +174,7 @@ func _center_label(dir: Vector2, center: Vector2) -> void:
 	var rotated_half_size: Vector2 = half_size.rotated(angle)
 
 	_label.global_position = target_center_global - rotated_half_size
-
+	
 
 func _draw_arrow(dir: Vector2, target: Vector2) -> void:
 	var _antialias_outline_width = 1.0
@@ -217,9 +225,14 @@ func _redraw(x = null) -> void:
 	queue_redraw()
 
 
-func update_transition_label(text: String) -> void:
-	_label.text = text
+func update_transition_label() -> void:
+	update_transition_label_text(_display_name)
+
+
+func update_transition_label_text(text: String) -> void:
+	_label.text = text + " == {0}".format([transition.condition])
 	_label.reset_size()
+	queue_redraw()
 
 
 #endregion

@@ -1,20 +1,33 @@
 @tool
 extends GraphEdit
+class_name GraphManager
 
-@export_category("Own References")
+@export_category("References")
+@export var _fsmg_editor: FSMGEditor
 @export var _graph_popup_menu: PopupMenu
 @export var _state_popup_menu: PopupMenu
 @export var _transition_popup_menu: PopupMenu
 @export var _transition_lines_container: Control
-@export var _custom_inspector: EditorInspector
+@export var current_state_machine_label: Label
 
 @onready var state_node_prefab: PackedScene = preload("res://addons/FSMG/assets/prefabs/StateNode.tscn")
 @onready var transition_line_prefab: PackedScene = preload("res://addons/FSMG/assets/prefabs/TransitionLine.tscn")
 
 # State
-var _selected_node: Node # TODO: MAKE ARRAY OF SELECTED, IF SOME IS RE-SELECTED, DO NOT ADD BUT HAVE A LAST_SELECTED VARIABLE
+var _selected_node: StateNode
 var _selected_transition: TransitionLine
 var _pending_transition: TransitionLine
+
+
+#TODO: MAKE "MAKE ENTRY POINT" ACTION ON POPUP MENU TO CHANGE THE STATEMACHINE'S ENTRY POINT AND SHOW IT ON STATENODE WITH A HIGHLIGH?
+#region Actions
+
+
+func load_state_machine(state_machine: BaseStateMachine) -> void:
+	if not state_machine or not current_state_machine_label:
+		return
+
+	current_state_machine_label.text = state_machine.name
 
 
 func _add_state_node() -> void:
@@ -69,23 +82,27 @@ func _delete_transition(transition_line: TransitionLine) -> void:
 	_cleanup_transition_creation()
 
 
+#endregion
+
+
 #region Graph Events
 
 
 func _on_gui_input(event: InputEvent) -> void:
-	if not event.is_pressed():
-		return
-
-	if event is InputEventMouseButton and event.button_index == MouseButton.MOUSE_BUTTON_LEFT:
-		_deselect_all()
-
-	if event is InputEventKey and event.keycode == Key.KEY_DELETE:
-		_delete_state_node()
-
-
-func _on_node_selected(node: Node) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MouseButton.MOUSE_BUTTON_LEFT:
+			if event.is_pressed() and _clicked_graph_edit():
+				_deselect_all()
+				
+	if event is InputEventKey:
+		if event.is_pressed() and event.keycode == Key.KEY_DELETE:
+			_delete_state_node()
+			
+	
+func _on_node_selected(state_node: StateNode) -> void:
 	_deselect_all()
-	_selected_node = node
+
+	_selected_node = state_node
 	_selected_node.highlight()
 
 
@@ -94,23 +111,20 @@ func _on_node_deselected(node: Node) -> void:
 		_deselect_current_node()
 
 
-func _on_delete_nodes_request(nodes: Array[StringName]) -> void:
-	print("_on_delete_nodes_request: ", nodes.size())
-
-
 #endregion
 
 
 #region Custom Events
 
+
 # NOTE: try to use _on_node_selected as much as possible
-func _on_node_left_clicked(node: StateNode) -> void:
-	if _is_creating_transition() and _pending_transition.origin_state != node:
-		_finish_creating_transition(node)
+func _on_node_left_clicked(state_node: StateNode) -> void:
+	if _is_creating_transition() and _pending_transition.origin_state != state_node:
+		_finish_creating_transition(state_node)
 
 
 func _on_transition_line_left_clicked(line: TransitionLine) -> void:
-	_custom_inspector.edit(line)
+	_fsmg_editor.edit(line)
 	_deselect_all()
 	_selected_transition = line
 
@@ -179,13 +193,13 @@ func _deselect_current_node() -> void:
 
 func _deselect_current_transition() -> void:
 	if _selected_transition:
-		_custom_inspector.edit(null)
+		_fsmg_editor.edit(null)
 		_selected_transition.unhighlight()
 		_selected_transition = null
 
 	
 func _clicked_graph_edit() -> bool:
-	return get_viewport().gui_get_hovered_control() is GraphEdit
+	return get_viewport().gui_get_hovered_control() is GraphManager
 
 
 func _cleanup_transition_creation() -> void:

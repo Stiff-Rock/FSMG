@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bbbr7mqpg0anp"]
 
 [ext_resource type="Texture2D" uid="uid://b5qbctrjjwiqt" path="res://addons/FSMG/assets/icons/resizer_icon.svg" id="1_311x4"]
-[ext_resource type="Script" uid="uid://bsim38jngptmy" path="res://addons/FSMG/assets/scripts/ui/graph/state_node.gd" id="1_ium6l"]
+[ext_resource type="Script" uid="uid://bsim38jngptmy" path="res://addons/FSMG/assets/scripts/ui/dock/graph/state_node.gd" id="1_ium6l"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_311x4"]
 content_margin_left = 0.0
@@ -9,7 +9,11 @@ content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
 bg_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
-border_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35906908, 0.35906908, 0.35906908, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -107,7 +111,7 @@ custom_minimum_size = Vector2(0, 31)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 1
-mouse_filter = 0
+mouse_filter = 1
 text = "New State"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -121,6 +125,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+mouse_filter = 1
 placeholder_text = "New Name"
 alignment = 1
 
@@ -128,6 +133,7 @@ alignment = 1
 layout_mode = 2
 size_flags_vertical = 4
 size_flags_stretch_ratio = 0.15
+mouse_filter = 1
 text = "Ok"
 
 [node name="BodyPanel" type="PanelContainer" parent="PanelContainer/Content/VBoxContainer" unique_id=1118338930]
@@ -167,9 +173,12 @@ stretch_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-mouse_filter = 1
+mouse_filter = 2
+metadata/_edit_lock_ = true
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="node_deselected" from="." to="." method="_on_node_deselected"]
 [connection signal="node_selected" from="." to="." method="_on_node_selected"]
 [connection signal="gui_input" from="PanelContainer/Content/VBoxContainer/HeaderPanel/Header/StateName" to="." method="_on_state_name_gui_input"]

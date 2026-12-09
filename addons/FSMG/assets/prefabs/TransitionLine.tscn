@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d4ktrmq2akfcv"]
 
-[ext_resource type="Script" uid="uid://f04ahh8mve45" path="res://addons/FSMG/assets/scripts/ui/graph/transition_line.gd" id="1_xh4kq"]
+[ext_resource type="Script" uid="uid://f04ahh8mve45" path="res://addons/FSMG/assets/scripts/ui/dock/graph/transition_line.gd" id="1_xh4kq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xh4kq"]
 content_margin_left = 4.0
@@ -44,16 +44,16 @@ _label = NodePath("Label")
 
 [node name="Label" type="Label" parent="." unique_id=1108858169]
 layout_mode = 1
-offset_left = 190.49295
-offset_top = -32.49797
-offset_right = 269.49307
-offset_bottom = -10.497913
-rotation = 0.0026363318
+offset_left = 271.25146
+offset_top = -128.36174
+offset_right = 390.2515
+offset_bottom = -106.36174
+rotation = -0.33180562
 mouse_filter = 1
 theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_xh4kq")
 theme_override_styles/focus = SubResource("StyleBoxFlat_25iqh")
-text = "NewTransition"
+text = "NewTransition == false"
 horizontal_alignment = 1
 vertical_alignment = 1
 

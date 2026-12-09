@@ -1,12 +1,17 @@
 [gd_scene format=3 uid="uid://cw57ydw7p3ibh"]
 
 [ext_resource type="Texture2D" uid="uid://b38yxnnkremk7" path="res://addons/FSMG/assets/icons/delete_icon.svg" id="1_3ly36"]
-[ext_resource type="Script" uid="uid://d413ylehbim8" path="res://addons/FSMG/assets/scripts/ui/graph/graph_manager.gd" id="1_ctt8m"]
+[ext_resource type="Script" uid="uid://d413ylehbim8" path="res://addons/FSMG/assets/scripts/ui/dock/graph/graph_manager.gd" id="1_ctt8m"]
 [ext_resource type="Texture2D" uid="uid://b1mmlmxkcd5a5" path="res://addons/FSMG/assets/icons/add_icon.svg" id="1_s2k2n"]
+[ext_resource type="Script" uid="uid://b828sto23px6j" path="res://addons/FSMG/assets/scripts/ui/dock/fsmg_dock_manager.gd" id="1_tiq8f"]
 [ext_resource type="Texture2D" uid="uid://clqi8nyk643lk" path="res://addons/FSMG/assets/icons/transition_icon.svg" id="3_1rgqu"]
+[ext_resource type="PackedScene" uid="uid://dgusse40w5dtd" path="res://addons/FSMG/assets/prefabs/GraphTopRightMenu.tscn" id="3_s1u27"]
 [ext_resource type="Texture2D" uid="uid://bbvrstkjarfme" path="res://addons/FSMG/assets/icons/rename_icon.svg" id="4_07g3k"]
+[ext_resource type="PackedScene" uid="uid://1kp3mdy2jhlx" path="res://addons/FSMG/assets/prefabs/FSMGEditor.tscn" id="6_por11"]
+[ext_resource type="Script" uid="uid://bxqsxeh6271o2" path="res://addons/FSMG/assets/scripts/state_machine/base_state_machine.gd" id="7_8rnxt"]
 
-[node name="FsmgDock" type="Control" unique_id=661020765]
+[node name="FsmgDock" type="Control" unique_id=661020765 node_paths=PackedStringArray("_graph", "_editor")]
+clip_contents = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,44 +20,44 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+script = ExtResource("1_tiq8f")
+_graph = NodePath("GraphEdit")
+_editor = NodePath("FSMGEditor")
 
-[node name="HSplitContainer" type="HSplitContainer" parent="." unique_id=887128008]
+[node name="GraphEdit" type="GraphEdit" parent="." unique_id=1061260968 node_paths=PackedStringArray("_fsmg_editor", "_graph_popup_menu", "_state_popup_menu", "_transition_popup_menu", "_transition_lines_container", "current_state_machine_label")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="GraphEdit" type="GraphEdit" parent="HSplitContainer" unique_id=1061260968 node_paths=PackedStringArray("_graph_popup_menu", "_state_popup_menu", "_transition_popup_menu", "_transition_lines_container", "_custom_inspector")]
-layout_mode = 2
 size_flags_horizontal = 3
-scroll_offset = Vector2(-20, 0)
 grid_pattern = 1
-right_disconnects = true
 show_arrange_button = false
 script = ExtResource("1_ctt8m")
+_fsmg_editor = NodePath("../FSMGEditor")
 _graph_popup_menu = NodePath("GraphPopupMenu")
 _state_popup_menu = NodePath("StatePopupMenu")
 _transition_popup_menu = NodePath("TransitionPopupMenu")
 _transition_lines_container = NodePath("TransitionLinesContainer")
-_custom_inspector = NodePath("../CustomInspector")
+current_state_machine_label = NodePath("TopRightMenu/PanelContainer/MarginContainer/Hbox/StateMachineName")
 
-[node name="GraphPopupMenu" type="PopupMenu" parent="HSplitContainer/GraphEdit" unique_id=2075078114]
+[node name="TopRightMenu" parent="GraphEdit" unique_id=1127870665 instance=ExtResource("3_s1u27")]
+layout_mode = 1
+
+[node name="GraphPopupMenu" type="PopupMenu" parent="GraphEdit" unique_id=2075078114]
 oversampling_override = 1.0
 title = "Graph Actions"
 size = Vector2i(130, 100)
-visible = true
 item_count = 1
 item_0/text = "Add State"
 item_0/icon = ExtResource("1_s2k2n")
 item_0/id = 0
 
-[node name="StatePopupMenu" type="PopupMenu" parent="HSplitContainer/GraphEdit" unique_id=2109454729]
+[node name="StatePopupMenu" type="PopupMenu" parent="GraphEdit" unique_id=2109454729]
 oversampling_override = 1.0
 title = "State Actions"
 size = Vector2i(154, 100)
-visible = true
 item_count = 3
 item_0/text = "Add Transition"
 item_0/icon = ExtResource("3_1rgqu")
@@ -64,29 +69,35 @@ item_2/text = "Delete"
 item_2/icon = ExtResource("1_3ly36")
 item_2/id = 2
 
-[node name="TransitionPopupMenu" type="PopupMenu" parent="HSplitContainer/GraphEdit" unique_id=499534499]
+[node name="TransitionPopupMenu" type="PopupMenu" parent="GraphEdit" unique_id=499534499]
 oversampling_override = 1.0
 title = "Transition Actions"
 size = Vector2i(130, 100)
-visible = true
 item_count = 1
 item_0/text = "Delete"
 item_0/icon = ExtResource("1_3ly36")
 item_0/id = 0
 
-[node name="TransitionLinesContainer" type="Control" parent="HSplitContainer/GraphEdit" unique_id=1397780800]
+[node name="TransitionLinesContainer" type="Control" parent="GraphEdit" unique_id=1397780800]
 layout_mode = 1
 anchors_preset = 0
 mouse_filter = 2
 metadata/_edit_lock_ = true
 
-[node name="CustomInspector" type="EditorInspector" parent="HSplitContainer" unique_id=2125870190]
-layout_mode = 2
+[node name="FSMGEditor" parent="." unique_id=1658060095 instance=ExtResource("6_por11")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 219.0
+offset_bottom = 240.0
 
-[connection signal="gui_input" from="HSplitContainer/GraphEdit" to="HSplitContainer/GraphEdit" method="_on_gui_input"]
-[connection signal="node_deselected" from="HSplitContainer/GraphEdit" to="HSplitContainer/GraphEdit" method="_on_node_deselected"]
-[connection signal="node_selected" from="HSplitContainer/GraphEdit" to="HSplitContainer/GraphEdit" method="_on_node_selected"]
-[connection signal="popup_request" from="HSplitContainer/GraphEdit" to="HSplitContainer/GraphEdit" method="_on_popup_request"]
-[connection signal="id_pressed" from="HSplitContainer/GraphEdit/GraphPopupMenu" to="HSplitContainer/GraphEdit" method="_on_graph_popup_menu_id_pressed"]
-[connection signal="id_pressed" from="HSplitContainer/GraphEdit/StatePopupMenu" to="HSplitContainer/GraphEdit" method="_on_state_popup_menu_id_pressed"]
-[connection signal="id_pressed" from="HSplitContainer/GraphEdit/TransitionPopupMenu" to="HSplitContainer/GraphEdit" method="_on_transition_popup_menu_id_pressed"]
+[node name="StateMachine" type="Node" parent="." unique_id=741079652]
+script = ExtResource("7_8rnxt")
+
+[connection signal="gui_input" from="GraphEdit" to="GraphEdit" method="_on_gui_input"]
+[connection signal="node_deselected" from="GraphEdit" to="GraphEdit" method="_on_node_deselected"]
+[connection signal="node_selected" from="GraphEdit" to="GraphEdit" method="_on_node_selected"]
+[connection signal="popup_request" from="GraphEdit" to="GraphEdit" method="_on_popup_request"]
+[connection signal="id_pressed" from="GraphEdit/GraphPopupMenu" to="GraphEdit" method="_on_graph_popup_menu_id_pressed"]
+[connection signal="id_pressed" from="GraphEdit/StatePopupMenu" to="GraphEdit" method="_on_state_popup_menu_id_pressed"]
+[connection signal="id_pressed" from="GraphEdit/TransitionPopupMenu" to="GraphEdit" method="_on_transition_popup_menu_id_pressed"]

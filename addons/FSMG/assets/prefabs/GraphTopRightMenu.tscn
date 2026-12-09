@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dgusse40w5dtd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w6rl8"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="TopRightMenu" type="MarginContainer" unique_id=1127870665]
+custom_minimum_size = Vector2(0, 45)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -139.0
+offset_bottom = 45.0
+grow_horizontal = 0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 15
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=754342070]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w6rl8")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=928214050]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 2
+
+[node name="Hbox" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=2111264219]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="StateMachineTitle" type="Label" parent="PanelContainer/MarginContainer/Hbox" unique_id=692415803]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Current:"
+vertical_alignment = 1
+
+[node name="StateMachineName" type="Label" parent="PanelContainer/MarginContainer/Hbox" unique_id=931417108]
+layout_mode = 2
+size_flags_vertical = 1
+text = "None"
+vertical_alignment = 1

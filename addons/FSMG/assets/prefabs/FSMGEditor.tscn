@@ -1,0 +1,243 @@
+[gd_scene format=3 uid="uid://1kp3mdy2jhlx"]
+
+[ext_resource type="Script" uid="uid://dkm1ogetfmal4" path="res://addons/FSMG/assets/scripts/ui/editors/fsmg_editor.gd" id="1_a6vji"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_por11"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rnxt"]
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.15487596, 0.154876, 0.15487596, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tiq8f"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_por11"]
+content_margin_left = 10.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hrmhq"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 1)
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s1u27"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6dvtb"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jtk85"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="FSMGEditor" type="PanelContainer" unique_id=1658060095 node_paths=PackedStringArray("_action_resource_picker", "_condition_checkbox", "_next_resource_picker")]
+visible = false
+offset_left = 902.0
+offset_top = 26.0
+offset_right = 1121.0
+offset_bottom = 266.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+theme_override_styles/panel = SubResource("StyleBoxFlat_por11")
+script = ExtResource("1_a6vji")
+_action_resource_picker = NodePath("MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox/Field/ActionResourcePicker")
+_condition_checkbox = NodePath("MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField/ConditionVbox/Field/MarginContainer/ConditionCheckBox")
+_next_resource_picker = NodePath("MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox/Field/NextStateResourcePicker")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=994786940]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=866608294]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1592023864]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_8rnxt")
+text = "Transition"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Body" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=2063527293]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="FieldsVbox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Body" unique_id=736147651]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DisplayNameField" type="PanelContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox" unique_id=361323573]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tiq8f")
+
+[node name="DisplayNameVbox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/DisplayNameField" unique_id=1278014618]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="PropertyLabel" type="Label" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/DisplayNameField/DisplayNameVbox" unique_id=911529302]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxEmpty_por11")
+text = "Display Name"
+vertical_alignment = 1
+
+[node name="Field" type="PanelContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/DisplayNameField/DisplayNameVbox" unique_id=1724397307]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hrmhq")
+
+[node name="DisplayNameLineEdit" type="LineEdit" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/DisplayNameField/DisplayNameVbox/Field" unique_id=450747139]
+layout_mode = 2
+
+[node name="ActionField" type="PanelContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox" unique_id=256372167]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tiq8f")
+
+[node name="ActionVbox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField" unique_id=2067402798]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="PropertyLabel" type="Label" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox" unique_id=914182093]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxEmpty_por11")
+text = "Action"
+vertical_alignment = 1
+
+[node name="Field" type="PanelContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox" unique_id=2123514560]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hrmhq")
+
+[node name="ActionResourcePicker" type="EditorResourcePicker" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox/Field" unique_id=2057072257]
+layout_mode = 2
+size_flags_vertical = 3
+base_type = "BaseAction"
+
+[node name="ConditionField" type="PanelContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox" unique_id=1305137943]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s1u27")
+
+[node name="ConditionVbox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField" unique_id=1211987109]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="PropertyLabel" type="Label" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField/ConditionVbox" unique_id=148170449]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxEmpty_por11")
+text = "Condition"
+vertical_alignment = 1
+
+[node name="Field" type="PanelContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField/ConditionVbox" unique_id=1247640299]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6dvtb")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField/ConditionVbox/Field" unique_id=1959477949]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+
+[node name="ConditionCheckBox" type="CheckBox" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField/ConditionVbox/Field/MarginContainer" unique_id=2109191217]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Condition"
+alignment = 1
+
+[node name="NextStateField" type="PanelContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox" unique_id=497948505]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tiq8f")
+
+[node name="NextStateVbox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField" unique_id=1159834793]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="PropertyLabel" type="Label" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox" unique_id=1093604789]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxEmpty_por11")
+text = "Next State"
+vertical_alignment = 1
+
+[node name="Field" type="PanelContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox" unique_id=205377695]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jtk85")
+
+[node name="NextStateResourcePicker" type="EditorResourcePicker" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox/Field" unique_id=1151991171]
+layout_mode = 2
+size_flags_vertical = 3
+base_type = "BaseState"
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="resource_changed" from="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox/Field/ActionResourcePicker" to="." method="_on_action_resource_picker_resource_changed"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField/ConditionVbox/Field/MarginContainer/ConditionCheckBox" to="." method="_on_condition_check_box_toggled"]
+[connection signal="resource_changed" from="MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox/Field/NextStateResourcePicker" to="." method="_on_next_state_resource_picker_resource_changed"]
