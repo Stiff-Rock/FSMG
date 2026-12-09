@@ -86,12 +86,12 @@ metadata/_edit_lock_ = true
 
 [node name="FSMGEditor" parent="." unique_id=1658060095 instance=ExtResource("6_por11")]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 219.0
-offset_bottom = 240.0
+offset_left = 15.0
+offset_top = 320.0
+offset_right = 234.0
+offset_bottom = 631.0
 
-[node name="StateMachine" type="Node" parent="." unique_id=741079652]
+[node name="TestStateMachine" type="Node" parent="." unique_id=741079652]
 script = ExtResource("7_8rnxt")
 
 [connection signal="gui_input" from="GraphEdit" to="GraphEdit" method="_on_gui_input"]

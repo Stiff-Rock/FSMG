@@ -28,7 +28,7 @@ var transition: Transition
 var origin_state: StateNode
 var _destination_state: StateNode
 
-var _display_name: String = "NewTransition"
+var display_name: String = "NewTransition"
 
 var _arrow_polys: Array[PackedVector2Array] = []
 var _origin_pos: Vector2 = Vector2.ZERO
@@ -226,7 +226,7 @@ func _redraw(x = null) -> void:
 
 
 func update_transition_label() -> void:
-	update_transition_label_text(_display_name)
+	update_transition_label_text(display_name)
 
 
 func update_transition_label_text(text: String) -> void:

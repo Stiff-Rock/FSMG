@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="BaseState" format=3 uid="uid://bvncr0edlh7jn"]
-
-[ext_resource type="Script" uid="uid://bbqo2kwtlw6jj" path="res://addons/FSMG/assets/scripts/state_machine/base_state.gd" id="1_ugfdk"]
-[ext_resource type="Script" uid="uid://cvovy2g5ukq7h" path="res://addons/FSMG/assets/scripts/state_machine/transition.gd" id="2_8vr6g"]
-
-[resource]
-resource_name = "RunState"
-script = ExtResource("1_ugfdk")
-metadata/_custom_type_script = "uid://bbqo2kwtlw6jj"

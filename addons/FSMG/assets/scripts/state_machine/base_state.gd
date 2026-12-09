@@ -1,8 +1,9 @@
-extends Resource
+extends Node
 class_name BaseState
 
 @export_category("Configuration")
 @export var transitions: Array[Transition] = []
+
 
 func on_enter(owner: BaseStateMachine) -> void:
     pass

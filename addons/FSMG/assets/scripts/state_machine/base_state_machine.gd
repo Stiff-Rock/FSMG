@@ -5,6 +5,7 @@ class_name BaseStateMachine
 @export var entry_point: BaseState
 @export var current_state: BaseState
 
+
 func _ready() -> void:
 	if not current_state:
 		print("Null entry_point for BaseStateMachine named '{0}'".format([name]))
