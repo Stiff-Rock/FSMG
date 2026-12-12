@@ -12,6 +12,11 @@ content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
 bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36078432, 0.36078432, 0.36078432, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -116,7 +121,8 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="FSMGEditor" type="PanelContainer" unique_id=1658060095 node_paths=PackedStringArray("_display_name_line_edit", "_action_btn", "_condition_checkbox", "_next_state_btn")]
+[node name="FSMGEditor" type="PanelContainer" unique_id=1658060095 node_paths=PackedStringArray("_display_name_line_edit", "_pick_action_script_btn", "_condition_checkbox", "_pick_next_state_script_btn")]
+visible = false
 offset_left = 22.0
 offset_top = 321.0
 offset_right = 241.0
@@ -126,9 +132,9 @@ size_flags_stretch_ratio = 0.2
 theme_override_styles/panel = SubResource("StyleBoxFlat_por11")
 script = ExtResource("1_a6vji")
 _display_name_line_edit = NodePath("MarginContainer/VBoxContainer/Body/FieldsVbox/DisplayNameField/DisplayNameVbox/Field/DisplayNameLineEdit")
-_action_btn = NodePath("MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox/Field/MarginContainer/HBoxContainer/ActionButton")
+_pick_action_script_btn = NodePath("MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox/Field/MarginContainer/HBoxContainer/PickActionButton")
 _condition_checkbox = NodePath("MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField/ConditionVbox/Field/MarginContainer/ConditionCheckBox")
-_next_state_btn = NodePath("MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox/Field/MarginContainer/NextStateButton")
+_pick_next_state_script_btn = NodePath("MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox/Field/MarginContainer/PickNextStateButton")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=994786940]
 layout_mode = 2
@@ -252,11 +258,11 @@ theme_override_constants/margin_bottom = 5
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="ActionButton" type="Button" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox/Field/MarginContainer/HBoxContainer" unique_id=1183797674]
+[node name="PickActionButton" type="Button" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox/Field/MarginContainer/HBoxContainer" unique_id=96874222]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 14
-text = "Select Action"
+text = "Pick Action"
 
 [node name="ConditionField" type="PanelContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox" unique_id=1305137943]
 layout_mode = 2
@@ -362,16 +368,14 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 5
 
-[node name="NextStateButton" type="Button" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox/Field/MarginContainer" unique_id=1325570245]
-custom_minimum_size = Vector2(0, 31)
-custom_maximum_size = Vector2(189, 31)
+[node name="PickNextStateButton" type="Button" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox/Field/MarginContainer" unique_id=415133923]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 14
-text = "Select Next State"
+text = "Pick Next State"
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]
 [connection signal="text_changed" from="MarginContainer/VBoxContainer/Body/FieldsVbox/DisplayNameField/DisplayNameVbox/Field/DisplayNameLineEdit" to="." method="_on_display_name_line_edit_text_changed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox/Field/MarginContainer/HBoxContainer/ActionButton" to="." method="_on_action_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox/Field/MarginContainer/HBoxContainer/PickActionButton" to="." method="_on_pick_action_button_pressed"]
 [connection signal="toggled" from="MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField/ConditionVbox/Field/MarginContainer/ConditionCheckBox" to="." method="_on_condition_check_box_toggled"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox/Field/MarginContainer/NextStateButton" to="." method="_on_next_state_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox/Field/MarginContainer/PickNextStateButton" to="." method="_on_pick_next_state_button_pressed"]

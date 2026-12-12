@@ -7,17 +7,23 @@ class_name StateNode
 @export var _rename_field: Control
 @export var _rename_line_edit: LineEdit
 @export var _highlight_panel: Panel
+@export var _pick_state_script_btn: Button
 
-
+# Events
 signal left_clicked(node: StateNode)
-
+signal pick_state_requested(node: StateNode)
 
 # State
+var state: BaseState
 var transitions: Array[TransitionLine]
 
 
 func _ready() -> void:
 	unhighlight()
+
+
+func init(base_state: BaseState) -> void:
+	self.state = base_state
 
 
 func add_transition(transition: TransitionLine) -> void:
@@ -45,11 +51,20 @@ func _rename() -> void:
 #region Events
 
 
-func _on_editor_resource_picker_resource_changed(resource: Resource) -> void:
+func _on_pick_state_btn_pressed() -> void:
+	pick_state_requested.emit(self)
+
+
+func on_state_script_picked(resource: Resource) -> void:
 	if not resource:
 		return
 
-	_state_node_label.text = resource.resource_name
+	state.set_script(resource)
+
+	var script_name: String = resource.resource_path.get_file().get_basename()
+	state.name = script_name
+	_state_node_label.text = script_name
+	_pick_state_script_btn.text = script_name
 
 
 func _on_state_name_gui_input(event: InputEvent) -> void:

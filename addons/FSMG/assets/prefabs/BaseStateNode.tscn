@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cb0ldwpj5kwja"]
+
+[ext_resource type="Script" uid="uid://bbqo2kwtlw6jj" path="res://addons/FSMG/assets/scripts/state_machine/base_state.gd" id="1_l0u4m"]
+
+[node name="NewState" type="Node" unique_id=560614733]
+script = ExtResource("1_l0u4m")

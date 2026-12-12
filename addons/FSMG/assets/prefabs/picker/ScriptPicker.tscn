@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://l0uspd78jc8d"]
+
+[ext_resource type="Script" uid="uid://bwr3vinc2t181" path="res://addons/FSMG/assets/scripts/ui/dock/picker/script_picker.gd" id="1_s33sc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n4gdv"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36078432, 0.36078432, 0.36078432, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m74tx"]
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.15487596, 0.154876, 0.15487596, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s33sc"]
+bg_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="PickScriptPopupMenu" type="PanelContainer" unique_id=153664246 node_paths=PackedStringArray("_entries_vbox_container", "_scroll_container", "_margin_container", "_empty_indicator_label")]
+custom_minimum_size = Vector2(240, 0)
+offset_right = 240.0
+offset_bottom = 58.0
+size_flags_horizontal = 6
+size_flags_vertical = 6
+theme_override_styles/panel = SubResource("StyleBoxFlat_n4gdv")
+script = ExtResource("1_s33sc")
+_entries_vbox_container = NodePath("VBoxContainer/ScrollContainer/MarginContainer/EntriesContainer")
+_scroll_container = NodePath("VBoxContainer/ScrollContainer")
+_margin_container = NodePath("VBoxContainer/ScrollContainer/MarginContainer")
+_empty_indicator_label = NodePath("VBoxContainer/ScrollContainer/MarginContainer/EntriesContainer/EmptyIndicatorLabel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1896702307]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="VBoxContainer" unique_id=1229904511]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_m74tx")
+text = "- Script Picker -"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=1649299325]
+custom_maximum_size = Vector2(-1, 300)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_s33sc")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/ScrollContainer" unique_id=1651864293]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="EntriesContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer" unique_id=347358637]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="EmptyIndicatorLabel" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/EntriesContainer" unique_id=1709626743]
+visible = false
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0.51718444, 0.5171845, 0.51718444, 1)
+text = "No entries found"
+horizontal_alignment = 1
+vertical_alignment = 1

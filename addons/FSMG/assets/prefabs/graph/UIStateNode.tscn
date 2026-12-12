@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bbbr7mqpg0anp"]
 
-[ext_resource type="Texture2D" uid="uid://b5qbctrjjwiqt" path="res://addons/FSMG/assets/icons/resizer_icon.svg" id="1_311x4"]
-[ext_resource type="Script" uid="uid://bsim38jngptmy" path="res://addons/FSMG/assets/scripts/ui/dock/graph/state_node.gd" id="1_ium6l"]
+[ext_resource type="Script" uid="uid://bsim38jngptmy" path="res://addons/FSMG/assets/scripts/ui/dock/graph/state_node.gd" id="1_v70hn"]
+[ext_resource type="Texture2D" uid="uid://b5qbctrjjwiqt" path="res://addons/FSMG/assets/icons/resizer_icon.svg" id="2_rn8jj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_311x4"]
 content_margin_left = 0.0
@@ -61,7 +61,7 @@ offset_right = 210.0
 offset_bottom = 90.0
 mouse_filter = 0
 resizable = true
-script = ExtResource("1_ium6l")
+script = ExtResource("1_v70hn")
 _state_node_label = NodePath("PanelContainer/Content/VBoxContainer/HeaderPanel/Header/StateName")
 _rename_field = NodePath("PanelContainer/Content/VBoxContainer/HeaderPanel/Header/RenameField")
 _rename_line_edit = NodePath("PanelContainer/Content/VBoxContainer/HeaderPanel/Header/RenameField/RenameLineEdit")
@@ -158,15 +158,16 @@ layout_mode = 2
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_v3ckw")
 
-[node name="EditorResourcePicker" type="EditorResourcePicker" parent="PanelContainer/Content/VBoxContainer/BodyPanel/VBoxContainer/Draggable/PanelContainer" unique_id=386040441]
+[node name="PickStateBtn" type="Button" parent="PanelContainer/Content/VBoxContainer/BodyPanel/VBoxContainer/Draggable/PanelContainer" unique_id=1236266306]
 layout_mode = 2
+text = "Pick State"
 
 [node name="ResizeHandleImg" type="TextureRect" parent="PanelContainer" unique_id=1106553129]
 layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 10
 mouse_default_cursor_shape = 12
-texture = ExtResource("1_311x4")
+texture = ExtResource("2_rn8jj")
 stretch_mode = 2
 
 [node name="Center" type="Control" parent="." unique_id=1630543918]
@@ -183,4 +184,4 @@ metadata/_edit_lock_ = true
 [connection signal="node_selected" from="." to="." method="_on_node_selected"]
 [connection signal="gui_input" from="PanelContainer/Content/VBoxContainer/HeaderPanel/Header/StateName" to="." method="_on_state_name_gui_input"]
 [connection signal="pressed" from="PanelContainer/Content/VBoxContainer/HeaderPanel/Header/RenameField/RenameBtn" to="." method="_on_rename_btn_pressed"]
-[connection signal="resource_changed" from="PanelContainer/Content/VBoxContainer/BodyPanel/VBoxContainer/Draggable/PanelContainer/EditorResourcePicker" to="." method="_on_editor_resource_picker_resource_changed"]
+[connection signal="pressed" from="PanelContainer/Content/VBoxContainer/BodyPanel/VBoxContainer/Draggable/PanelContainer/PickStateBtn" to="." method="_on_pick_state_btn_pressed"]

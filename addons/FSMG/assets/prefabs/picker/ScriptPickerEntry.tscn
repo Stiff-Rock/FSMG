@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cso7a7sujep2r"]
+
+[ext_resource type="Texture2D" uid="uid://dfqkqa51fxxmx" path="res://addons/FSMG/assets/icons/script_icon.svg" id="1_lorgf"]
+[ext_resource type="Script" uid="uid://cvwxgfchet70b" path="res://addons/FSMG/assets/scripts/ui/dock/picker/script_picker_entry.gd" id="2_rumg4"]
+
+[node name="ScriptPickerEntry" type="MarginContainer" unique_id=1303938906 node_paths=PackedStringArray("btn")]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 2
+script = ExtResource("2_rumg4")
+btn = NodePath("ScriptPickerEntryBtn")
+
+[node name="ScriptPickerEntryBtn" type="Button" parent="." unique_id=341189545]
+layout_mode = 2
+text = "script_name.gd"
+icon = ExtResource("1_lorgf")

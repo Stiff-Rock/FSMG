@@ -195,8 +195,8 @@ func _draw_arrow(dir: Vector2, target: Vector2) -> void:
 
 	
 func _get_state_node_center(control: Control) -> Vector2:
-	var control_global: Vector2 = control.get_global_rect().get_center()
-	return get_global_transform().affine_inverse() * control_global
+	var control_global_pos: Vector2 = control.get_global_rect().get_center()
+	return get_global_transform().affine_inverse() * control_global_pos
 
 
 func _connect_node_redraw_signals(node: StateNode) -> void:

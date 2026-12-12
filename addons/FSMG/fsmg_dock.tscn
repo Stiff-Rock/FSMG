@@ -5,10 +5,88 @@
 [ext_resource type="Texture2D" uid="uid://b1mmlmxkcd5a5" path="res://addons/FSMG/assets/icons/add_icon.svg" id="1_s2k2n"]
 [ext_resource type="Script" uid="uid://b828sto23px6j" path="res://addons/FSMG/assets/scripts/ui/dock/fsmg_dock_manager.gd" id="1_tiq8f"]
 [ext_resource type="Texture2D" uid="uid://clqi8nyk643lk" path="res://addons/FSMG/assets/icons/transition_icon.svg" id="3_1rgqu"]
-[ext_resource type="PackedScene" uid="uid://dgusse40w5dtd" path="res://addons/FSMG/assets/prefabs/GraphTopRightMenu.tscn" id="3_s1u27"]
+[ext_resource type="PackedScene" uid="uid://dgusse40w5dtd" path="res://addons/FSMG/assets/prefabs/graph/GraphTopRightMenu.tscn" id="3_s1u27"]
 [ext_resource type="Texture2D" uid="uid://bbvrstkjarfme" path="res://addons/FSMG/assets/icons/rename_icon.svg" id="4_07g3k"]
 [ext_resource type="PackedScene" uid="uid://1kp3mdy2jhlx" path="res://addons/FSMG/assets/prefabs/FSMGEditor.tscn" id="6_por11"]
 [ext_resource type="Script" uid="uid://bxqsxeh6271o2" path="res://addons/FSMG/assets/scripts/state_machine/base_state_machine.gd" id="7_8rnxt"]
+[ext_resource type="Script" uid="uid://l60svtl3jhuo" path="res://addons/FSMG/assets/scripts/ui/dock/message_popup.gd" id="9_hrmhq"]
+[ext_resource type="Texture2D" uid="uid://ddjy6gmarr6gu" path="res://addons/FSMG/assets/icons/cross_icon.svg" id="10_6dvtb"]
+[ext_resource type="PackedScene" uid="uid://l0uspd78jc8d" path="res://addons/FSMG/assets/prefabs/picker/ScriptPicker.tscn" id="12_jtk85"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hst0t"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s1u27"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hrmhq"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s1u27"]
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.1728327, 0.17283267, 0.17283267, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jtk85"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.25490198, 0.25490198, 0.25490198, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6dvtb"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.17254902, 0.17254902, 0.17254902, 1)
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f1ank"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.25565878, 0.2556588, 0.25565875, 1)
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_detail = 6
 
 [node name="FsmgDock" type="Control" unique_id=661020765 node_paths=PackedStringArray("_graph", "_editor")]
 clip_contents = true
@@ -24,7 +102,7 @@ script = ExtResource("1_tiq8f")
 _graph = NodePath("GraphEdit")
 _editor = NodePath("FSMGEditor")
 
-[node name="GraphEdit" type="GraphEdit" parent="." unique_id=1061260968 node_paths=PackedStringArray("_fsmg_editor", "_graph_popup_menu", "_state_popup_menu", "_transition_popup_menu", "_transition_lines_container", "current_state_machine_label")]
+[node name="GraphEdit" type="GraphEdit" parent="." unique_id=1061260968 node_paths=PackedStringArray("_fsmg_editor", "_graph_popup_menu", "_state_popup_menu", "_transition_popup_menu", "_message_popup", "_transition_lines_container", "_current_state_machine_label", "_unavailable_modal", "_pick_script_popup_menu")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -36,16 +114,145 @@ grid_pattern = 1
 show_arrange_button = false
 script = ExtResource("1_ctt8m")
 _fsmg_editor = NodePath("../FSMGEditor")
-_graph_popup_menu = NodePath("GraphPopupMenu")
-_state_popup_menu = NodePath("StatePopupMenu")
-_transition_popup_menu = NodePath("TransitionPopupMenu")
+_graph_popup_menu = NodePath("../GraphPopupMenu")
+_state_popup_menu = NodePath("../StatePopupMenu")
+_transition_popup_menu = NodePath("../TransitionPopupMenu")
+_message_popup = NodePath("../MessagePopup")
 _transition_lines_container = NodePath("TransitionLinesContainer")
-current_state_machine_label = NodePath("TopRightMenu/PanelContainer/MarginContainer/Hbox/StateMachineName")
+_current_state_machine_label = NodePath("TopRightMenu/PanelContainer/MarginContainer/Hbox/StateMachineName")
+_unavailable_modal = NodePath("../UnavailableModal")
+_pick_script_popup_menu = NodePath("../ScriptPicker")
 
 [node name="TopRightMenu" parent="GraphEdit" unique_id=1127870665 instance=ExtResource("3_s1u27")]
 layout_mode = 1
 
-[node name="GraphPopupMenu" type="PopupMenu" parent="GraphEdit" unique_id=2075078114]
+[node name="TransitionLinesContainer" type="Control" parent="GraphEdit" unique_id=1397780800]
+layout_mode = 1
+anchors_preset = 0
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="FSMGEditor" parent="." unique_id=1658060095 node_paths=PackedStringArray("_pick_script_popup_menu") instance=ExtResource("6_por11")]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 320.0
+offset_right = 234.0
+offset_bottom = 631.0
+_pick_script_popup_menu = NodePath("../ScriptPicker")
+
+[node name="ScriptPicker" parent="." unique_id=1318939918 instance=ExtResource("12_jtk85")]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -29.0
+offset_right = 120.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MessagePopup" type="PanelContainer" parent="." unique_id=983671558 node_paths=PackedStringArray("_left_progress_bar", "_right_progress_bar", "_message_label")]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -177.5
+offset_top = -60.0
+offset_right = 177.5
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hst0t")
+script = ExtResource("9_hrmhq")
+_left_progress_bar = NodePath("MessageMarginContainer/VBoxContainer/ProgressMarginContainer/HBoxContainer/ProgressBarLeft")
+_right_progress_bar = NodePath("MessageMarginContainer/VBoxContainer/ProgressMarginContainer/HBoxContainer/ProgressBarRight")
+_message_label = NodePath("MessageMarginContainer/VBoxContainer/Message")
+
+[node name="MessageMarginContainer" type="MarginContainer" parent="MessagePopup" unique_id=1642511850]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MessagePopup/MessageMarginContainer" unique_id=488748602]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Message" type="Label" parent="MessagePopup/MessageMarginContainer/VBoxContainer" unique_id=1055146559]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_s1u27")
+theme_override_styles/focus = SubResource("StyleBoxFlat_hrmhq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProgressMarginContainer" type="MarginContainer" parent="MessagePopup/MessageMarginContainer/VBoxContainer" unique_id=545007637]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_right = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MessagePopup/MessageMarginContainer/VBoxContainer/ProgressMarginContainer" unique_id=968002971]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="ProgressBarLeft" type="ProgressBar" parent="MessagePopup/MessageMarginContainer/VBoxContainer/ProgressMarginContainer/HBoxContainer" unique_id=1400765290]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/background = SubResource("StyleBoxFlat_s1u27")
+theme_override_styles/fill = SubResource("StyleBoxFlat_jtk85")
+fill_mode = 1
+show_percentage = false
+
+[node name="ProgressBarRight" type="ProgressBar" parent="MessagePopup/MessageMarginContainer/VBoxContainer/ProgressMarginContainer/HBoxContainer" unique_id=2032192105]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/background = SubResource("StyleBoxFlat_6dvtb")
+theme_override_styles/fill = SubResource("StyleBoxFlat_f1ank")
+show_percentage = false
+
+[node name="CloseButtonContainer" type="MarginContainer" parent="MessagePopup" unique_id=203677346]
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+
+[node name="CloseButton" type="TextureButton" parent="MessagePopup/CloseButtonContainer" unique_id=437364767]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("10_6dvtb")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="UnavailableModal" type="PanelContainer" parent="." unique_id=1202954079]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="UnavailableModal" unique_id=1249482365]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "Select a StateMachine to edit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GraphPopupMenu" type="PopupMenu" parent="." unique_id=2075078114]
 oversampling_override = 1.0
 title = "Graph Actions"
 size = Vector2i(130, 100)
@@ -54,7 +261,7 @@ item_0/text = "Add State"
 item_0/icon = ExtResource("1_s2k2n")
 item_0/id = 0
 
-[node name="StatePopupMenu" type="PopupMenu" parent="GraphEdit" unique_id=2109454729]
+[node name="StatePopupMenu" type="PopupMenu" parent="." unique_id=2109454729]
 oversampling_override = 1.0
 title = "State Actions"
 size = Vector2i(154, 100)
@@ -69,7 +276,7 @@ item_2/text = "Delete"
 item_2/icon = ExtResource("1_3ly36")
 item_2/id = 2
 
-[node name="TransitionPopupMenu" type="PopupMenu" parent="GraphEdit" unique_id=499534499]
+[node name="TransitionPopupMenu" type="PopupMenu" parent="." unique_id=499534499]
 oversampling_override = 1.0
 title = "Transition Actions"
 size = Vector2i(130, 100)
@@ -78,26 +285,15 @@ item_0/text = "Delete"
 item_0/icon = ExtResource("1_3ly36")
 item_0/id = 0
 
-[node name="TransitionLinesContainer" type="Control" parent="GraphEdit" unique_id=1397780800]
-layout_mode = 1
-anchors_preset = 0
-mouse_filter = 2
-metadata/_edit_lock_ = true
-
-[node name="FSMGEditor" parent="." unique_id=1658060095 instance=ExtResource("6_por11")]
-layout_mode = 0
-offset_left = 15.0
-offset_top = 320.0
-offset_right = 234.0
-offset_bottom = 631.0
-
 [node name="TestStateMachine" type="Node" parent="." unique_id=741079652]
 script = ExtResource("7_8rnxt")
 
+[connection signal="resized" from="." to="ScriptPicker" method="_on_fsmg_dock_resized"]
 [connection signal="gui_input" from="GraphEdit" to="GraphEdit" method="_on_gui_input"]
 [connection signal="node_deselected" from="GraphEdit" to="GraphEdit" method="_on_node_deselected"]
 [connection signal="node_selected" from="GraphEdit" to="GraphEdit" method="_on_node_selected"]
 [connection signal="popup_request" from="GraphEdit" to="GraphEdit" method="_on_popup_request"]
-[connection signal="id_pressed" from="GraphEdit/GraphPopupMenu" to="GraphEdit" method="_on_graph_popup_menu_id_pressed"]
-[connection signal="id_pressed" from="GraphEdit/StatePopupMenu" to="GraphEdit" method="_on_state_popup_menu_id_pressed"]
-[connection signal="id_pressed" from="GraphEdit/TransitionPopupMenu" to="GraphEdit" method="_on_transition_popup_menu_id_pressed"]
+[connection signal="pressed" from="MessagePopup/CloseButtonContainer/CloseButton" to="MessagePopup" method="_on_close_button_pressed"]
+[connection signal="id_pressed" from="GraphPopupMenu" to="GraphEdit" method="_on_graph_popup_menu_id_pressed"]
+[connection signal="id_pressed" from="StatePopupMenu" to="GraphEdit" method="_on_state_popup_menu_id_pressed"]
+[connection signal="id_pressed" from="TransitionPopupMenu" to="GraphEdit" method="_on_transition_popup_menu_id_pressed"]
