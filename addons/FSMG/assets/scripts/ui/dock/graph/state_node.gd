@@ -22,6 +22,11 @@ func _ready() -> void:
 	unhighlight()
 
 
+func init(tree_state_node: BaseState) -> void:
+	self.tree_state_node = tree_state_node
+	_set_ui_labels(tree_state_node.get_script())
+
+
 func add_transition(transition: TransitionLine) -> void:
 	pass
 
@@ -52,17 +57,8 @@ func _on_pick_state_btn_pressed() -> void:
 
 
 func on_state_script_picked(resource: Resource) -> void:
-	if not resource:
-		return
-
-	var file_string: String = resource.resource_path.get_file()
-	var file_name: String = file_string.get_basename()
-
-	tree_state_node.name = file_name
-	tree_state_node.set_script(resource)
-
-	_state_node_label.text = file_name
-	_pick_state_script_btn.text = file_string
+	if resource:
+		_set_ui_labels(resource as Script)
 
 
 func _on_state_name_gui_input(event: InputEvent) -> void:
@@ -109,6 +105,18 @@ func _toggle_rename_ui(active: bool) -> void:
 
 func _get_graph() -> GraphManager:
 	return get_parent() as GraphManager
+
+
+func _set_ui_labels(script: Script) -> void:
+	var file_string: String = script.resource_path.get_file()
+	var file_name: String = file_string.get_basename()
+
+	_state_node_label.text = file_name
+	_pick_state_script_btn.text = file_string
+
+	if tree_state_node.get_script() != script:
+		tree_state_node.name = file_name
+		tree_state_node.set_script(script)
 
 
 #endregion

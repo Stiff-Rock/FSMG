@@ -1,1 +1,2 @@
 extends BaseState
+class_name RunState

@@ -58,16 +58,18 @@ func load_state_machine(new_state_machine: BaseStateMachine) -> void:
 
 
 # State
-func _add_state(base_state_node: BaseState = null) -> void:
+func _add_state(base_state_node: BaseState = null, added_via_tree: bool = false) -> void:
 	# Add node to state machine if not present
 	if not base_state_node:
 		base_state_node = _base_state_node_prefab.instantiate()
+
+	# Add node to graph
+	_add_ui_state_node(base_state_node, added_via_tree)
+
+	if not added_via_tree:
 		_current_state_machine.add_child(base_state_node)
 		if Engine.is_editor_hint() and _current_state_machine.owner:
 			base_state_node.owner = _current_state_machine.owner
-		
-	# Add node to graph
-	_add_ui_state_node(base_state_node)
 	
 
 func _delete_state(ui_state_node: StateNode) -> void:
@@ -75,12 +77,11 @@ func _delete_state(ui_state_node: StateNode) -> void:
 		return
 
 	var associated_base_state: BaseState = ui_state_node.tree_state_node
+	_base_state_to_ui_node.erase(associated_base_state)
 
 	# Remove child node from state machine if present
-	if associated_base_state and associated_base_state.is_queued_for_deletion() and associated_base_state.get_parent() == _current_state_machine:
+	if associated_base_state and not associated_base_state.is_queued_for_deletion() and associated_base_state.get_parent() == _current_state_machine:
 		_current_state_machine.remove_child(ui_state_node.tree_state_node)
-	
-	_base_state_to_ui_node.erase(associated_base_state)
 
 	ui_state_node.left_clicked.disconnect(_on_node_left_clicked)
 	ui_state_node.delete()
@@ -183,19 +184,25 @@ func _on_script_picker_on_script_selected(script: Script) -> void:
 
 # State Node Changes Events
 func _on_state_node_child_entered_tree(node: Node) -> void:
-	_add_state(node as BaseState)
+	var base_state_node = node as BaseState
+	if not _base_state_to_ui_node.has(base_state_node):
+		_add_state(base_state_node, true)
 
 
-func _on_state_node_child_exiting_tree(node: Node) -> void:
+func _on_state_node_child_exiting_tree(node: Node) -> void:	
 	if node is not BaseState:
 		printerr("Deleted node '{0}' of State Machine '{1}' is not BaseState instance".format([node, _current_state_machine]))
 		return
 
+	if not _base_state_to_ui_node.has(node):
+		return
+
 	var ui_node: StateNode = _base_state_to_ui_node[node as BaseState]
+	
 	if not ui_node:
 		printerr("Unable to find node '{0}' in _base_state_to_ui_node dictionary".format([node]))
 		return
-	
+
 	_delete_state(ui_node)
 
 
@@ -250,9 +257,9 @@ func _on_transition_popup_menu_id_pressed(id: int) -> void:
 #region Helpers
 
 
-func _add_ui_state_node(new_state_node: BaseState):
+func _add_ui_state_node(new_state_node: BaseState, added_via_tree: bool):
 	var new_state_ui_node: StateNode = _ui_state_node_prefab.instantiate()
-	new_state_ui_node.tree_state_node = new_state_node
+	new_state_ui_node.init(new_state_node)
 
 	new_state_ui_node.left_clicked.connect(_on_node_left_clicked)
 	new_state_ui_node.pick_state_requested.connect(_display_pick_script_popup_menu)
@@ -260,8 +267,11 @@ func _add_ui_state_node(new_state_node: BaseState):
 	_base_state_to_ui_node[new_state_node] = new_state_ui_node
 	add_child(new_state_ui_node)
 
-	var local_mouse_pos: Vector2 = get_global_mouse_position() - global_position
-	new_state_ui_node.position_offset = (local_mouse_pos + scroll_offset) / zoom
+	if added_via_tree:
+		new_state_ui_node.position_offset = scroll_offset / zoom
+	else:
+		var local_mouse_pos = get_global_mouse_position() - global_position
+		new_state_ui_node.position_offset = (local_mouse_pos + scroll_offset) / zoom
 
 
 func _deselect_all() -> void:
