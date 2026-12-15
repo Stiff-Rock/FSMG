@@ -52,12 +52,13 @@ func _add_entry(script: Script) -> void:
 	var new_entry: ScriptPickerEntry = ENTRY_PREFAB.instantiate()
 	new_entry.init(script)
 	new_entry.btn.pressed.connect(func(): _on_entry_pressed(new_entry))
+
 	_entries_vbox_container.add_child(new_entry)
 	entries.append(new_entry)
 
 
 func _on_entry_pressed(entry: ScriptPickerEntry) -> void:
-	on_script_selected.emit(entry.get_script())
+	on_script_selected.emit(entry.get_associated_script())
 	hide()
 
 
@@ -115,7 +116,9 @@ func reset_container_sizes() -> void:
 
 func _clear_entries() -> void:
 	for e in entries:
+		_entries_vbox_container.remove_child(e)
 		e.queue_free()
 	entries.clear()
+
 
 #endregion

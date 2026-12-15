@@ -14,16 +14,12 @@ signal left_clicked(node: StateNode)
 signal pick_state_requested(node: StateNode)
 
 # State
-var state: BaseState
+var tree_state_node: BaseState
 var transitions: Array[TransitionLine]
 
 
 func _ready() -> void:
 	unhighlight()
-
-
-func init(base_state: BaseState) -> void:
-	self.state = base_state
 
 
 func add_transition(transition: TransitionLine) -> void:
@@ -59,12 +55,14 @@ func on_state_script_picked(resource: Resource) -> void:
 	if not resource:
 		return
 
-	state.set_script(resource)
+	var file_string: String = resource.resource_path.get_file()
+	var file_name: String = file_string.get_basename()
 
-	var script_name: String = resource.resource_path.get_file().get_basename()
-	state.name = script_name
-	_state_node_label.text = script_name
-	_pick_state_script_btn.text = script_name
+	tree_state_node.name = file_name
+	tree_state_node.set_script(resource)
+
+	_state_node_label.text = file_name
+	_pick_state_script_btn.text = file_string
 
 
 func _on_state_name_gui_input(event: InputEvent) -> void:
@@ -118,4 +116,3 @@ func _get_graph() -> GraphManager:
 
 func delete() -> void:
 	queue_free()
-

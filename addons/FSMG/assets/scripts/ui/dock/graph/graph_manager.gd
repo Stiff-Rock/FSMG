@@ -25,6 +25,9 @@ var _pending_ui_transition: TransitionLine
 
 var _state_node_currently_picking: StateNode
 
+var _base_state_to_ui_node: Dictionary[BaseState, StateNode]
+
+
 func _ready() -> void:
 	_update_unavailable_modal()
 
@@ -33,44 +36,62 @@ func _ready() -> void:
 #region Actions
 
 
-func load_state_machine(state_machine: BaseStateMachine) -> void:
-	if not state_machine or not _current_state_machine_label:
+func load_state_machine(new_state_machine: BaseStateMachine) -> void:
+	if not new_state_machine or not _current_state_machine_label:
 		return
+	
+	var is_new_sm: bool = _current_state_machine != new_state_machine
 
-	_current_state_machine = state_machine
-	_current_state_machine_label.text = state_machine.name
+	# Unsubcribe from previous
+	if is_new_sm and _current_state_machine:
+		_current_state_machine.child_entered_tree.disconnect(_on_state_node_child_entered_tree)
+		_current_state_machine.child_exiting_tree.disconnect(_on_state_node_child_exiting_tree)
+
+	_current_state_machine = new_state_machine
+	_current_state_machine_label.text = new_state_machine.name
 	_update_unavailable_modal()
 
+	# Subcribe to new
+	if is_new_sm:
+		_current_state_machine.child_entered_tree.connect(_on_state_node_child_entered_tree)
+		_current_state_machine.child_exiting_tree.connect(_on_state_node_child_exiting_tree)
 
-func _add_state_node() -> void:
-	# Add node to state machine
-	var new_state_node: BaseState = _base_state_node_prefab.instantiate()
-	_current_state_machine.add_child(new_state_node)
-	
+
+# State
+func _add_state(base_state_node: BaseState = null) -> void:
+	# Add node to state machine if not present
+	if not base_state_node:
+		base_state_node = _base_state_node_prefab.instantiate()
+		_current_state_machine.add_child(base_state_node)
+		if Engine.is_editor_hint() and _current_state_machine.owner:
+			base_state_node.owner = _current_state_machine.owner
+		
 	# Add node to graph
-	var new_state_ui_node: StateNode = _ui_state_node_prefab.instantiate()
-	new_state_ui_node.state = new_state_node
+	_add_ui_state_node(base_state_node)
+	
 
-	new_state_ui_node.left_clicked.connect(_on_node_left_clicked)
-	new_state_ui_node.pick_state_requested.connect(_display_pick_script_popup_menu)
+func _delete_state(ui_state_node: StateNode) -> void:
+	if not ui_state_node:
+		return
 
-	add_child(new_state_ui_node)
-	var local_menu_pos: Vector2 = get_global_mouse_position() - global_position
-	new_state_ui_node.position_offset = (local_menu_pos + scroll_offset) / zoom
+	var associated_base_state: BaseState = ui_state_node.tree_state_node
+
+	# Remove child node from state machine if present
+	if associated_base_state and associated_base_state.is_queued_for_deletion() and associated_base_state.get_parent() == _current_state_machine:
+		_current_state_machine.remove_child(ui_state_node.tree_state_node)
+	
+	_base_state_to_ui_node.erase(associated_base_state)
+
+	ui_state_node.left_clicked.disconnect(_on_node_left_clicked)
+	ui_state_node.delete()
 
 
-func _delete_state_node() -> void:
-	if _selected_ui_node:
-		_current_state_machine.remove_child(_selected_ui_node.state)
-		_selected_ui_node.left_clicked.disconnect(_on_node_left_clicked)
-		_selected_ui_node.delete()
-
-
+# Transitions
 func _start_creating_transition() -> void:
 	if not _selected_ui_node:
 		return
 
-	if not _selected_ui_node.state or _selected_ui_node.state.get_script() == BaseState:
+	if not _selected_ui_node.tree_state_node or _selected_ui_node.tree_state_node.get_script() == BaseState:
 		_message_popup.show_message("Cannot add transition to unassigned state")
 		return
 
@@ -119,7 +140,7 @@ func _on_gui_input(event: InputEvent) -> void:
 				
 	if event is InputEventKey:
 		if event.is_pressed() and event.keycode == Key.KEY_DELETE:
-			_delete_state_node()
+			_delete_state(_selected_ui_node)
 			
 	
 func _on_node_selected(state_node: StateNode) -> void:
@@ -152,9 +173,30 @@ func _on_transition_line_left_clicked(line: TransitionLine) -> void:
 	_selected_ui_transition = line
 
 
-func _on_pick_script_popup_menu_on_entry_picked(script: Script) -> void:
-	if _state_node_currently_picking:
-		_state_node_currently_picking.on_state_script_picked(script)
+func _on_script_picker_on_script_selected(script: Script) -> void:
+	if not _state_node_currently_picking:
+		return
+
+	_state_node_currently_picking.on_state_script_picked(script)
+	_state_node_currently_picking = null
+
+
+# State Node Changes Events
+func _on_state_node_child_entered_tree(node: Node) -> void:
+	_add_state(node as BaseState)
+
+
+func _on_state_node_child_exiting_tree(node: Node) -> void:
+	if node is not BaseState:
+		printerr("Deleted node '{0}' of State Machine '{1}' is not BaseState instance".format([node, _current_state_machine]))
+		return
+
+	var ui_node: StateNode = _base_state_to_ui_node[node as BaseState]
+	if not ui_node:
+		printerr("Unable to find node '{0}' in _base_state_to_ui_node dictionary".format([node]))
+		return
+	
+	_delete_state(ui_node)
 
 
 #endregion
@@ -182,7 +224,7 @@ func show_transition_popup(position: Vector2) -> void:
 func _on_graph_popup_menu_id_pressed(id: int) -> void:
 	match id:
 		0: # Add State
-			_add_state_node()
+			_add_state()
 
 
 func _on_state_popup_menu_id_pressed(id: int) -> void:
@@ -193,7 +235,7 @@ func _on_state_popup_menu_id_pressed(id: int) -> void:
 			if _selected_ui_node:
 				_selected_ui_node.start_rename()
 		2: # Delete State
-			_delete_state_node()
+			_delete_state(_selected_ui_node)
 
 
 func _on_transition_popup_menu_id_pressed(id: int) -> void:
@@ -206,6 +248,20 @@ func _on_transition_popup_menu_id_pressed(id: int) -> void:
 
 
 #region Helpers
+
+
+func _add_ui_state_node(new_state_node: BaseState):
+	var new_state_ui_node: StateNode = _ui_state_node_prefab.instantiate()
+	new_state_ui_node.tree_state_node = new_state_node
+
+	new_state_ui_node.left_clicked.connect(_on_node_left_clicked)
+	new_state_ui_node.pick_state_requested.connect(_display_pick_script_popup_menu)
+
+	_base_state_to_ui_node[new_state_node] = new_state_ui_node
+	add_child(new_state_ui_node)
+
+	var local_mouse_pos: Vector2 = get_global_mouse_position() - global_position
+	new_state_ui_node.position_offset = (local_mouse_pos + scroll_offset) / zoom
 
 
 func _deselect_all() -> void:

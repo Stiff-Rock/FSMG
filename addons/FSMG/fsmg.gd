@@ -75,7 +75,7 @@ func _on_selection_changed() -> void:
 	if selected.is_empty() or selected[0] is not BaseStateMachine:
 		return
 		
-	_on_open_fsmg_requested(selected[0])
+	_FSMG_dock_manager.set_target_state_machine(selected[0])
 
 
 #endregion

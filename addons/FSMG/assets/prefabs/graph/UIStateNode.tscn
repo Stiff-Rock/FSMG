@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bbbr7mqpg0anp"]
 
 [ext_resource type="Script" uid="uid://bsim38jngptmy" path="res://addons/FSMG/assets/scripts/ui/dock/graph/state_node.gd" id="1_v70hn"]
+[ext_resource type="Texture2D" uid="uid://dfqkqa51fxxmx" path="res://addons/FSMG/assets/icons/script_icon.svg" id="2_0wi5j"]
 [ext_resource type="Texture2D" uid="uid://b5qbctrjjwiqt" path="res://addons/FSMG/assets/icons/resizer_icon.svg" id="2_rn8jj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_311x4"]
@@ -55,7 +56,7 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="StateNode" type="GraphElement" unique_id=289584922 node_paths=PackedStringArray("_state_node_label", "_rename_field", "_rename_line_edit", "_highlight_panel")]
+[node name="StateNode" type="GraphElement" unique_id=289584922 node_paths=PackedStringArray("_state_node_label", "_rename_field", "_rename_line_edit", "_highlight_panel", "_pick_state_script_btn")]
 custom_minimum_size = Vector2(210, 90)
 offset_right = 210.0
 offset_bottom = 90.0
@@ -66,6 +67,7 @@ _state_node_label = NodePath("PanelContainer/Content/VBoxContainer/HeaderPanel/H
 _rename_field = NodePath("PanelContainer/Content/VBoxContainer/HeaderPanel/Header/RenameField")
 _rename_line_edit = NodePath("PanelContainer/Content/VBoxContainer/HeaderPanel/Header/RenameField/RenameLineEdit")
 _highlight_panel = NodePath("PanelContainer/HighlighPanel")
+_pick_state_script_btn = NodePath("PanelContainer/Content/VBoxContainer/BodyPanel/VBoxContainer/Draggable/PanelContainer/PickStateBtn")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=189418452]
 layout_mode = 2
@@ -161,6 +163,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_v3ckw")
 [node name="PickStateBtn" type="Button" parent="PanelContainer/Content/VBoxContainer/BodyPanel/VBoxContainer/Draggable/PanelContainer" unique_id=1236266306]
 layout_mode = 2
 text = "Pick State"
+icon = ExtResource("2_0wi5j")
 
 [node name="ResizeHandleImg" type="TextureRect" parent="PanelContainer" unique_id=1106553129]
 layout_mode = 2

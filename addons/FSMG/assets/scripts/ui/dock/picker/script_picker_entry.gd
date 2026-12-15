@@ -14,5 +14,5 @@ func init(script: Script) -> void:
 	reset_size()
 
 
-func get_script() -> Script:
+func get_associated_script() -> Script:
 	return _script
