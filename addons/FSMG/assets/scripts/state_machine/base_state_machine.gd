@@ -1,9 +1,11 @@
+@icon("res://addons/FSMG/assets/icons/state_machine_icon.svg")
 extends Node
 class_name BaseStateMachine
 
 @export_category("Settings")
 @export var entry_point: BaseState
-@export var current_state: BaseState
+var current_state: BaseState
+
 @export_subgroup("Features")
 @export var auto_check_transitions: bool = true
 @export var handle_physics: bool = true
@@ -11,11 +13,14 @@ class_name BaseStateMachine
 
 
 func _ready() -> void:
-	if not current_state:
+	if not entry_point:
 		print("Null entry_point for BaseStateMachine named '{0}'".format([name]))
 		return
 	
 	_change_state(entry_point)
+
+	set_physics_process(handle_physics)
+	set_process_input(handle_input)
 
 
 func _process(delta: float) -> void:

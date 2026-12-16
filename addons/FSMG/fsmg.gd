@@ -5,6 +5,9 @@ var _dock: EditorDock
 var _FSMG_dock_manager: FSMGDockManager
 var _state_machine_editor_plugin: EditorInspectorPlugin
 
+
+const _UTIL_AUTOLOAD_NAME = "FSMGUtils"
+
 #region Set-Up
 
 
@@ -54,7 +57,15 @@ func _exit_tree() -> void:
 	var selection := EditorInterface.get_selection()
 	if selection and selection.selection_changed.is_connected(_on_selection_changed):
 		selection.selection_changed.disconnect(_on_selection_changed)
-	
+
+
+func _enable_plugin() -> void:
+	add_autoload_singleton(_UTIL_AUTOLOAD_NAME, "res://addons/FSMG/assets/scripts/fsmg_utils.gd")
+
+
+func _disable_plugin() -> void:
+	remove_autoload_singleton(_UTIL_AUTOLOAD_NAME)
+
 
 #endregion
 

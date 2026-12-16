@@ -38,11 +38,9 @@ func display(target_type: FSMScriptType) -> void:
 	var base_script: Script = FSM_BASE_SCRIPTS[target_type]
 	var root: EditorFileSystemDirectory = EditorInterface.get_resource_filesystem().get_filesystem()
 
-	
 	_clear_entries()
 	_scan_dir_recursive(root, base_script)
 	_empty_indicator_label.visible = entries.is_empty()
-
 
 	_recalculate_size()
 	show()
@@ -70,25 +68,12 @@ func _scan_dir_recursive(dir: EditorFileSystemDirectory, base_script) -> void:
 	for i in dir.get_file_count():
 		if dir.get_file_type(i) == "GDScript":
 			var script: Script = load(dir.get_file_path(i))
-			if _inherits_from(script, base_script):
+			if FSMGUtils.inherits_from(script, base_script):
 				_add_entry(script)
 	
 	# Also scan each subdirectory in the provided dir
 	for i in dir.get_subdir_count():
 		_scan_dir_recursive(dir.get_subdir(i), base_script)
-
-
-func _inherits_from(script: Script, base_script: Script) -> bool:
-	if not script or not base_script:
-		return false
-
-	var current: Script = script.get_base_script()
-	while current != null:
-		if current == base_script:
-			return true
-		current = current.get_base_script()
-
-	return false
 
 
 func _recalculate_size() -> void:

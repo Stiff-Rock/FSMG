@@ -1,3 +1,4 @@
+@icon("res://addons/FSMG/assets/icons/action_icon.svg")
 extends Node
 class_name BaseAction
 

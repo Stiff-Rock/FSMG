@@ -18,6 +18,7 @@ var _graph: GraphManager
 
 
 signal left_clicked(transition_line: TransitionLine)
+signal right_clicked(transition_line: TransitionLine)
 
 
 # State
@@ -85,7 +86,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
 		if event.button_index == MouseButton.MOUSE_BUTTON_LEFT:
-			_select()
+			_on_left_clicked()
+		elif event.button_index == MouseButton.MOUSE_BUTTON_RIGHT:
+			_on_right_clicked()
 
 	if event is InputEventKey and event.is_pressed():
 		if event.key_code == Key.KEY_F2:
@@ -113,8 +116,12 @@ func _has_point(point: Vector2) -> bool:
 
 
 func _exit_tree() -> void:
-	_disconnect_node_redraw_signals(origin_state)
-	_disconnect_node_redraw_signals(_destination_state)
+	if is_instance_valid(origin_state):
+		_disconnect_node_redraw_signals(origin_state)
+
+	if is_instance_valid(_destination_state):
+		_disconnect_node_redraw_signals(_destination_state)
+
 	if _graph and _graph.scroll_offset_changed.is_connected(queue_redraw):
 		_graph.scroll_offset_changed.disconnect(queue_redraw)
 
@@ -136,8 +143,13 @@ func add_destination(state_node: StateNode) -> void:
 	_is_configured = true
 
 
-func _select() -> void:
+func _on_left_clicked() -> void:
 	left_clicked.emit(self)
+	_highlight()
+
+
+func _on_right_clicked() -> void:
+	right_clicked.emit(self)
 	_highlight()
 
 
@@ -199,26 +211,26 @@ func _get_state_node_center(control: Control) -> Vector2:
 	return get_global_transform().affine_inverse() * control_global_pos
 
 
-func _connect_node_redraw_signals(node: StateNode) -> void:
-	if not node:
+func _connect_node_redraw_signals(state_node: StateNode) -> void:
+	if not state_node:
 		return
 
-	if not node.resize_request.is_connected(_redraw):
-		node.resize_request.connect(_redraw)
+	if not state_node.resize_request.is_connected(_redraw):
+		state_node.resize_request.connect(_redraw)
 
-	if not node.position_offset_changed.is_connected(_redraw):
-		node.position_offset_changed.connect(_redraw)
+	if not state_node.position_offset_changed.is_connected(_redraw):
+		state_node.position_offset_changed.connect(_redraw)
 
 
-func _disconnect_node_redraw_signals(node: StateNode) -> void:
-	if not node:
+func _disconnect_node_redraw_signals(state_node: StateNode) -> void:
+	if not state_node:
 		return
 
-	if node.resize_request.is_connected(_redraw):
-		node.resize_request.disconnect(_redraw)
+	if state_node.resize_request.is_connected(_redraw):
+		state_node.resize_request.disconnect(_redraw)
 
-	if node.position_offset_changed.is_connected(_redraw):
-		node.position_offset_changed.disconnect(_redraw)
+	if state_node.position_offset_changed.is_connected(_redraw):
+		state_node.position_offset_changed.disconnect(_redraw)
 
 
 func _redraw(x = null) -> void:
@@ -233,6 +245,11 @@ func update_transition_label_text(text: String) -> void:
 	_label.text = text + " == {0}".format([transition.condition])
 	_label.reset_size()
 	queue_redraw()
+
+
+func subscribe_events(left_click_callback: Callable, right_click_callback: Callable) -> void:
+	left_clicked.connect(left_click_callback)
+	right_clicked.connect(right_click_callback)
 
 
 #endregion

@@ -1,12 +1,7 @@
-extends Node
+@icon("res://addons/FSMG/assets/icons/transition_icon.svg")
+extends Resource
 class_name Transition
 
-@export var action: BaseAction
-@export var condition: bool
-@export var next_state: BaseState
-
-
-func _init(action: BaseAction = null, condition: bool = false, next_state: BaseState = null) -> void:
-    self.action = action
-    self.condition = condition
-    self.next_state = next_state
+var action: BaseAction
+var condition: bool
+var next_state: BaseState

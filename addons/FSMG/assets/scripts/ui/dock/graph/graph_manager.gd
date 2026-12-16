@@ -37,7 +37,7 @@ func _ready() -> void:
 
 
 func load_state_machine(new_state_machine: BaseStateMachine) -> void:
-	if not new_state_machine or not _current_state_machine_label:
+	if not new_state_machine or not _current_state_machine_label or _current_state_machine == new_state_machine:
 		return
 	
 	var is_new_sm: bool = _current_state_machine != new_state_machine
@@ -55,6 +55,25 @@ func load_state_machine(new_state_machine: BaseStateMachine) -> void:
 	if is_new_sm:
 		_current_state_machine.child_entered_tree.connect(_on_state_node_child_entered_tree)
 		_current_state_machine.child_exiting_tree.connect(_on_state_node_child_exiting_tree)
+	
+	# TODO: SAVE POSITIONS IN RESOURCE INSIDE STATE MACHINE?
+	
+	# Load all nodes
+	for i: int in _current_state_machine.get_child_count():
+		var child: Node = _current_state_machine.get_child(i)
+		if FSMGUtils.inherits_from(child.get_script(), BaseState):
+			var state: BaseState = child as BaseState
+			_add_ui_state_node(state, true)
+
+
+	# Connect transitions
+	for origin_ui_node: StateNode in _base_state_to_ui_node.values():
+		var transitions: Array[Transition] = origin_ui_node.tree_state_node.transitions
+		for trans in transitions:
+			var target_node: StateNode = _base_state_to_ui_node[trans.next_state]
+			_create_ui_transition_inmediate(origin_ui_node, trans.action, target_node)
+
+	_selected_ui_node = null
 
 
 # State
@@ -112,16 +131,30 @@ func _start_creating_transition() -> void:
 func _finish_creating_transition(destination_node: StateNode) -> void:
 	_pending_ui_transition.origin_state.add_transition(_pending_ui_transition)
 	_pending_ui_transition.add_destination(destination_node)
-	_pending_ui_transition.left_clicked.connect(_on_transition_line_left_clicked)
+
+	_pending_ui_transition.subscribe_events(_on_transition_line_left_clicked, _on_transition_line_right_clicked)
+	_pending_ui_transition.tree_exited.disconnect(_cleanup_transition_creation)
+
 	_cleanup_transition_creation()
 	
+
+func _create_ui_transition_inmediate(origin_node: StateNode, action: BaseAction, target_node: StateNode) -> void:
+	var new_ui_trans: TransitionLine = _ui_transition_line_prefab.instantiate()
+	_transition_lines_container.add_child(new_ui_trans)
+	new_ui_trans.init(_selected_ui_node, self)
+	
+	origin_node.add_transition(new_ui_trans)
+	new_ui_trans.add_destination(target_node)
+
+	_pending_ui_transition.subscribe_events(_on_transition_line_left_clicked, _on_transition_line_right_clicked)
+
 
 func _delete_transition(transition_line: TransitionLine) -> void:
 	if not transition_line:
 		return
 
-	if transition_line.origin_state: # TODO: DELETE TRANSITION FROM HERE
-		pass
+	if transition_line.origin_state:
+		transition_line.origin_state.delete_transition(transition_line)
 
 	transition_line.queue_free()
 	_cleanup_transition_creation()
@@ -162,38 +195,19 @@ func _on_node_deselected(node: Node) -> void:
 #region Custom Events
 
 
-# NOTE: try to use _on_node_selected as much as possible
+# State Node
 func _on_node_left_clicked(state_node: StateNode) -> void:
 	if _is_creating_transition() and _pending_ui_transition.origin_state != state_node:
 		_finish_creating_transition(state_node)
 
 
-func _on_transition_line_left_clicked(line: TransitionLine) -> void:
-	_fsmg_editor.edit(line)
-	_deselect_all()
-	_selected_ui_transition = line
-
-
-func _on_script_picker_on_script_selected(script: Script) -> void:
-	if not _state_node_currently_picking:
-		return
-
-	_state_node_currently_picking.on_state_script_picked(script)
-	_state_node_currently_picking = null
-
-
-# State Node Changes Events
 func _on_state_node_child_entered_tree(node: Node) -> void:
 	var base_state_node = node as BaseState
 	if not _base_state_to_ui_node.has(base_state_node):
 		_add_state(base_state_node, true)
 
 
-func _on_state_node_child_exiting_tree(node: Node) -> void:	
-	if node is not BaseState:
-		printerr("Deleted node '{0}' of State Machine '{1}' is not BaseState instance".format([node, _current_state_machine]))
-		return
-
+func _on_state_node_child_exiting_tree(node: Node) -> void:
 	if not _base_state_to_ui_node.has(node):
 		return
 
@@ -204,6 +218,26 @@ func _on_state_node_child_exiting_tree(node: Node) -> void:
 		return
 
 	_delete_state(ui_node)
+
+
+# Transitions
+func _on_transition_line_left_clicked(line: TransitionLine) -> void:
+	_edit_transition_line(line)
+
+
+func _on_transition_line_right_clicked(line: TransitionLine) -> void:
+	_edit_transition_line(line)
+	var line_pos = line.get_screen_position() + get_local_mouse_position()
+	show_transition_popup(line_pos)
+
+
+# Script Picker
+func _on_script_picker_on_script_selected(script: Script) -> void:
+	if not _state_node_currently_picking:
+		return
+
+	_state_node_currently_picking.on_state_script_picked(script)
+	_state_node_currently_picking = null
 
 
 #endregion
@@ -267,7 +301,7 @@ func _add_ui_state_node(new_state_node: BaseState, added_via_tree: bool):
 	_base_state_to_ui_node[new_state_node] = new_state_ui_node
 	add_child(new_state_ui_node)
 
-	if added_via_tree:
+	if added_via_tree: # TODO: THIS SHOULD BE POSITIONED BETTER
 		new_state_ui_node.position_offset = scroll_offset / zoom
 	else:
 		var local_mouse_pos = get_global_mouse_position() - global_position
@@ -313,5 +347,10 @@ func _display_pick_script_popup_menu(node: StateNode) -> void:
 	_state_node_currently_picking = node
 	_pick_script_popup_menu.display(ScriptPicker.FSMScriptType.STATE)
 
+
+func _edit_transition_line(line: TransitionLine) -> void:
+	_fsmg_editor.edit(line)
+	_deselect_all()
+	_selected_ui_transition = line
 
 #endregion

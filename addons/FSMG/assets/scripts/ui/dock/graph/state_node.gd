@@ -27,12 +27,12 @@ func init(tree_state_node: BaseState) -> void:
 	_set_ui_labels(tree_state_node.get_script())
 
 
-func add_transition(transition: TransitionLine) -> void:
-	pass
+func add_transition(transition_line: TransitionLine) -> void:
+	tree_state_node.transitions.append(transition_line.transition)
 
 
-func delete_transition() -> void:
-	pass
+func delete_transition(transition_line: TransitionLine) -> void:
+	tree_state_node.transitions.erase(transition_line.transition)
 
 
 func start_rename() -> void:

@@ -1,6 +1,7 @@
+@icon("res://addons/FSMG/assets/icons/state_icon.svg")
 extends Node
 class_name BaseState
-
+    
 @export_category("Configuration")
 @export var transitions: Array[Transition] = []
 
