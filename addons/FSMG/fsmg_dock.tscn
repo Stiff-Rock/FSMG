@@ -12,9 +12,6 @@
 [ext_resource type="Script" uid="uid://l60svtl3jhuo" path="res://addons/FSMG/assets/scripts/ui/dock/message_popup.gd" id="9_hrmhq"]
 [ext_resource type="Texture2D" uid="uid://ddjy6gmarr6gu" path="res://addons/FSMG/assets/icons/cross_icon.svg" id="10_6dvtb"]
 [ext_resource type="PackedScene" uid="uid://l0uspd78jc8d" path="res://addons/FSMG/assets/prefabs/picker/ScriptPicker.tscn" id="12_jtk85"]
-[ext_resource type="PackedScene" uid="uid://cb0ldwpj5kwja" path="res://addons/FSMG/assets/prefabs/BaseStateNode.tscn" id="13_tfq6o"]
-[ext_resource type="Script" uid="uid://ddfaixofswdw5" path="res://TEST!!!/idle_state.gd" id="14_k121q"]
-[ext_resource type="Script" uid="uid://btv24qmsnq5wg" path="res://TEST!!!/run_state.gd" id="15_tisx7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hst0t"]
 content_margin_left = 0.0
@@ -290,12 +287,6 @@ item_0/id = 0
 
 [node name="TestStateMachine" type="Node" parent="." unique_id=185817641]
 script = ExtResource("7_8rnxt")
-
-[node name="idle_state" type="Node" parent="TestStateMachine" unique_id=560614733 instance=ExtResource("13_tfq6o")]
-script = ExtResource("14_k121q")
-
-[node name="run_state" type="Node" parent="TestStateMachine" unique_id=1490047311 instance=ExtResource("13_tfq6o")]
-script = ExtResource("15_tisx7")
 
 [connection signal="resized" from="." to="ScriptPicker" method="_on_fsmg_dock_resized"]
 [connection signal="gui_input" from="GraphEdit" to="GraphEdit" method="_on_gui_input"]

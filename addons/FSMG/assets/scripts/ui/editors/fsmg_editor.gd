@@ -22,7 +22,9 @@ var _drag_offset := Vector2.ZERO
 
 func _ready() -> void:
 	hide()
-
+	
+# TODO: MAKE GENERIC SCRIPT PICKER BUTTON NODE
+# TODO: MAKE SCRIPT PICKER WORK HERE
 
 func edit(transition_line: TransitionLine) -> void:
 	if not transition_line or not transition_line.transition:
@@ -39,6 +41,7 @@ func edit(transition_line: TransitionLine) -> void:
 	if not trans:
 		return
 
+	# TODO: UPDATE TRANSITION ON TRANSITION LINE
 	# if trans.action:
 		# _pick_action_script_btn.edited_resource = trans.action.get_script()
 

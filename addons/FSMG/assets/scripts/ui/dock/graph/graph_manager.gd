@@ -68,7 +68,7 @@ func load_state_machine(new_state_machine: BaseStateMachine) -> void:
 
 	# Connect transitions
 	for origin_ui_node: StateNode in _base_state_to_ui_node.values():
-		var transitions: Array[Transition] = origin_ui_node.tree_state_node.transitions
+		var transitions: Array[Transition] = origin_ui_node.base_state.transitions
 		for trans in transitions:
 			var target_node: StateNode = _base_state_to_ui_node[trans.next_state]
 			_create_ui_transition_inmediate(origin_ui_node, trans.action, target_node)
@@ -95,12 +95,12 @@ func _delete_state(ui_state_node: StateNode) -> void:
 	if not ui_state_node:
 		return
 
-	var associated_base_state: BaseState = ui_state_node.tree_state_node
+	var associated_base_state: BaseState = ui_state_node.base_state
 	_base_state_to_ui_node.erase(associated_base_state)
 
 	# Remove child node from state machine if present
 	if associated_base_state and not associated_base_state.is_queued_for_deletion() and associated_base_state.get_parent() == _current_state_machine:
-		_current_state_machine.remove_child(ui_state_node.tree_state_node)
+		_current_state_machine.remove_child(ui_state_node.base_state)
 
 	ui_state_node.left_clicked.disconnect(_on_node_left_clicked)
 	ui_state_node.delete()
@@ -111,7 +111,7 @@ func _start_creating_transition() -> void:
 	if not _selected_ui_node:
 		return
 
-	if not _selected_ui_node.tree_state_node or _selected_ui_node.tree_state_node.get_script() == BaseState:
+	if not _selected_ui_node.base_state or _selected_ui_node.base_state.get_script() == BaseState:
 		_message_popup.show_message("Cannot add transition to unassigned state")
 		return
 

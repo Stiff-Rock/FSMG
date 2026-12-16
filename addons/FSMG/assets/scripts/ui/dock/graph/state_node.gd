@@ -14,7 +14,7 @@ signal left_clicked(node: StateNode)
 signal pick_state_requested(node: StateNode)
 
 # State
-var tree_state_node: BaseState
+var base_state: BaseState
 var transitions: Array[TransitionLine]
 
 
@@ -23,16 +23,22 @@ func _ready() -> void:
 
 
 func init(tree_state_node: BaseState) -> void:
-	self.tree_state_node = tree_state_node
+	self.base_state = tree_state_node
 	_set_ui_labels(tree_state_node.get_script())
 
 
 func add_transition(transition_line: TransitionLine) -> void:
-	tree_state_node.transitions.append(transition_line.transition)
+	base_state.transitions = FSMGUtils.add_to_readonly_array(
+		base_state.transitions, 
+		transition_line.transition
+	)
 
 
 func delete_transition(transition_line: TransitionLine) -> void:
-	tree_state_node.transitions.erase(transition_line.transition)
+	base_state.transitions = FSMGUtils.remove_from_readonly_array(
+		base_state.transitions, 
+		transition_line.transition
+	)
 
 
 func start_rename() -> void:
@@ -114,9 +120,9 @@ func _set_ui_labels(script: Script) -> void:
 	_state_node_label.text = file_name
 	_pick_state_script_btn.text = file_string
 
-	if tree_state_node.get_script() != script:
-		tree_state_node.name = file_name
-		tree_state_node.set_script(script)
+	if base_state.get_script() != script:
+		base_state.name = file_name
+		base_state.set_script(script)
 
 
 #endregion

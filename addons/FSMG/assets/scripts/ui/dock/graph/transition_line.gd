@@ -37,6 +37,7 @@ var _destination_pos: Vector2 = Vector2.ZERO
 
 # TODO: IF STATE HAVE MULTIPLE TRANSITIONS TO THE SAME, IT OVERLAPS
 
+# Set-Up
 func _ready() -> void:
 	transition = Transition.new()
 	_current_color = _line_color
@@ -141,6 +142,7 @@ func add_destination(state_node: StateNode) -> void:
 	_destination_pos = _get_state_node_center(state_node)
 	queue_redraw()
 	_is_configured = true
+	transition.next_state = state_node.base_state
 
 
 func _on_left_clicked() -> void:

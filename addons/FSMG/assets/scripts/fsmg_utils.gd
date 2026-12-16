@@ -15,9 +15,13 @@ func inherits_from(script: Script, base_script: Script) -> bool:
 	return false
 
 
-func add_to_readonly_array(array: Array, element: Node) -> Array:
-	return []
+func add_to_readonly_array(array: Array, element) -> Array:
+	var new_array: Array = array.duplicate()
+	new_array.append(element)
+	return new_array
 
 
-func remove_from_readonly_array(array: Array, element: Node) -> Array:
-	return []
+func remove_from_readonly_array(array: Array, element) -> Array:
+	var new_array: Array = array.duplicate()
+	new_array.erase(element)
+	return new_array

@@ -2,6 +2,8 @@
 extends Node
 class_name BaseStateMachine
 
+# TODO: MAKE SEPPARATE STATE MACHINE PLUGIN?
+
 @export_category("Settings")
 @export var entry_point: BaseState
 var current_state: BaseState
