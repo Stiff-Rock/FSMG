@@ -14,6 +14,7 @@ class_name GraphManager
 @export var _pick_script_popup_menu: ScriptPicker
 
 @onready var _base_state_node_prefab: PackedScene = preload("res://addons/FSMG/assets/prefabs/BaseStateNode.tscn")
+@onready var _base_action_node_prefab: PackedScene = preload("res://addons/FSMG/assets/prefabs/BaseActionNode.tscn")
 @onready var _ui_state_node_prefab: PackedScene = preload("res://addons/FSMG/assets/prefabs/graph/UIStateNode.tscn")
 @onready var _ui_transition_line_prefab: PackedScene = preload("res://addons/FSMG/assets/prefabs/graph/UITransitionLine.tscn")
 
@@ -101,6 +102,7 @@ func _delete_state(ui_state_node: StateNode) -> void:
 	# Remove child node from state machine if present
 	if associated_base_state and not associated_base_state.is_queued_for_deletion() and associated_base_state.get_parent() == _current_state_machine:
 		_current_state_machine.remove_child(ui_state_node.base_state)
+		print("_delete_state")
 
 	ui_state_node.left_clicked.disconnect(_on_node_left_clicked)
 	ui_state_node.delete()
@@ -133,7 +135,11 @@ func _finish_creating_transition(destination_node: StateNode) -> void:
 	_pending_ui_transition.add_destination(destination_node)
 
 	_pending_ui_transition.subscribe_events(_on_transition_line_left_clicked, _on_transition_line_right_clicked)
-	_pending_ui_transition.tree_exited.disconnect(_cleanup_transition_creation)
+	_pending_ui_transition.trese_exited.disconnect(_cleanup_transition_creation)
+
+	# var _base_action: BaseAction = _base_action_node_prefab.instantiate()
+	# _pending_ui_transition.transition.action = _base_action
+	# _current_state_machine.
 
 	_cleanup_transition_creation()
 	
@@ -174,6 +180,7 @@ func _on_gui_input(event: InputEvent) -> void:
 				
 	if event is InputEventKey:
 		if event.is_pressed() and event.keycode == Key.KEY_DELETE:
+			print("_on_gui_input")
 			_delete_state(_selected_ui_node)
 			
 	
@@ -233,11 +240,9 @@ func _on_transition_line_right_clicked(line: TransitionLine) -> void:
 
 # Script Picker
 func _on_script_picker_on_script_selected(script: Script) -> void:
-	if not _state_node_currently_picking:
-		return
-
-	_state_node_currently_picking.on_state_script_picked(script)
-	_state_node_currently_picking = null
+	if _state_node_currently_picking:
+		_state_node_currently_picking.on_state_script_picked(script)
+		_state_node_currently_picking = null
 
 
 #endregion

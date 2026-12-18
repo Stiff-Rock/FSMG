@@ -41,15 +41,14 @@ func edit(transition_line: TransitionLine) -> void:
 	if not trans:
 		return
 
-	# TODO: UPDATE TRANSITION ON TRANSITION LINE
-	# if trans.action:
-		# _pick_action_script_btn.edited_resource = trans.action.get_script()
+	if trans.action:
+		_pick_action_script_btn.text = trans.action.get_script().resource_path.get_file()
 
 	if trans.condition:
 		_condition_checkbox.button_pressed = trans.condition
 
-	# if trans.next_state:
-		# _pick_next_state_script_btn.edited_resource = trans.next_state.get_script()
+	if trans.next_state:
+		_pick_next_state_script_btn.text = trans.next_state.get_script().resource_path.get_file()
 
 	_clamp_position(position)
 	show()
@@ -84,7 +83,8 @@ func _on_display_name_line_edit_text_changed(new_text: String) -> void:
 
 
 func _on_action_script_picked(action: Script) -> void:
-	pass
+	_set_button_label(_pick_action_script_btn, action)
+	_current_transition_line.transition.action = action
 
 
 func _on_condition_check_box_toggled(toggled_on: bool) -> void:
@@ -96,15 +96,14 @@ func _on_condition_check_box_toggled(toggled_on: bool) -> void:
 
 
 func _on_next_state_script_picked(next_state: Script) -> void:
-	pass
+	_set_button_label(_pick_next_state_script_btn, next_state)
 
 
-func _on_pick_script_popup_menu_on_entry_picked(script: Script) -> void:
+func _on_script_picker_on_script_selected(script: Script) -> void:
 	if _script_inherits_from(script, BASE_ACTION_SCRIPT):
 		_on_action_script_picked(script)
 	elif _script_inherits_from(script, BASE_STATE_SCRIPT):
 		_on_next_state_script_picked(script)
-
 
 #region Helpers
 
@@ -135,6 +134,11 @@ func _clamp_position(new_pos: Vector2) -> void:
 	)
 
 	accept_event()
+
+
+func _set_button_label(button: Button, script: Script) -> void:
+	var file_string: String = script.resource_path.get_file()
+	button.text = file_string
 
 
 #endregion
