@@ -1,6 +1,6 @@
 @tool
 extends Control
-class_name TransitionLine
+class_name UITransitionLine
 
 @export_category("Settings")
 @export var _line_color: Color = Color.AQUAMARINE
@@ -17,8 +17,8 @@ class_name TransitionLine
 var _graph: GraphManager
 
 
-signal left_clicked(transition_line: TransitionLine)
-signal right_clicked(transition_line: TransitionLine)
+signal left_clicked(transition_line: UITransitionLine)
+signal right_clicked(transition_line: UITransitionLine)
 
 
 # State
@@ -26,8 +26,8 @@ var _is_configured: bool
 var _current_color: Color
 
 var transition: Transition
-var origin_state: StateNode
-var _destination_state: StateNode
+var origin_state: UIStateNode
+var _destination_state: UIStateNode
 
 var display_name: String = "NewTransition"
 
@@ -128,7 +128,7 @@ func _exit_tree() -> void:
 
 
 # Actions
-func init(node: StateNode, graph: GraphManager) -> void:
+func init(node: UIStateNode, graph: GraphManager) -> void:
 	origin_state = node
 	_connect_node_redraw_signals(node)
 
@@ -136,7 +136,7 @@ func init(node: StateNode, graph: GraphManager) -> void:
 	_graph.scroll_offset_changed.connect(_redraw)
 
 
-func add_destination(state_node: StateNode) -> void:
+func add_destination(state_node: UIStateNode) -> void:
 	_destination_state = state_node
 	_connect_node_redraw_signals(state_node)
 	_destination_pos = _get_state_node_center(state_node)
@@ -213,7 +213,7 @@ func _get_state_node_center(control: Control) -> Vector2:
 	return get_global_transform().affine_inverse() * control_global_pos
 
 
-func _connect_node_redraw_signals(state_node: StateNode) -> void:
+func _connect_node_redraw_signals(state_node: UIStateNode) -> void:
 	if not state_node:
 		return
 
@@ -224,7 +224,7 @@ func _connect_node_redraw_signals(state_node: StateNode) -> void:
 		state_node.position_offset_changed.connect(_redraw)
 
 
-func _disconnect_node_redraw_signals(state_node: StateNode) -> void:
+func _disconnect_node_redraw_signals(state_node: UIStateNode) -> void:
 	if not state_node:
 		return
 
@@ -240,12 +240,13 @@ func _redraw(x = null) -> void:
 
 
 func update_transition_label() -> void:
-	update_transition_label_text(display_name)
+	update_transition_name(display_name)
 
 
-func update_transition_label_text(text: String) -> void:
+func update_transition_name(text: String) -> void:
 	_label.text = text + " == {0}".format([transition.condition])
 	_label.reset_size()
+	transition.name = text
 	queue_redraw()
 
 

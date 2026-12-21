@@ -1,6 +1,6 @@
 @tool
 extends GraphElement
-class_name StateNode
+class_name UIStateNode
 
 @export_category("Own References")
 @export var _state_node_label: Label
@@ -10,12 +10,12 @@ class_name StateNode
 @export var _pick_state_script_btn: Button
 
 # Events
-signal left_clicked(node: StateNode)
-signal pick_state_requested(node: StateNode)
+signal left_clicked(node: UIStateNode)
+signal pick_state_requested(node: UIStateNode)
 
 # State
 var base_state: BaseState
-var transitions: Array[TransitionLine]
+var transitions: Array[UITransitionLine]
 
 
 func _ready() -> void:
@@ -23,22 +23,8 @@ func _ready() -> void:
 
 
 func init(tree_state_node: BaseState) -> void:
-	self.base_state = tree_state_node
-	_set_ui_labels(tree_state_node.get_script())
-
-
-func add_transition(transition_line: TransitionLine) -> void:
-	base_state.transitions = FSMGUtils.add_to_readonly_array(
-		base_state.transitions, 
-		transition_line.transition
-	)
-
-
-func delete_transition(transition_line: TransitionLine) -> void:
-	base_state.transitions = FSMGUtils.remove_from_readonly_array(
-		base_state.transitions, 
-		transition_line.transition
-	)
+	base_state = tree_state_node
+	_set_state(tree_state_node.get_script())
 
 
 func start_rename() -> void:
@@ -64,15 +50,13 @@ func _on_pick_state_btn_pressed() -> void:
 
 func on_state_script_picked(resource: Resource) -> void:
 	if resource:
-		_set_ui_labels(resource as Script)
+		_set_state(resource as Script)
 
 
 func _on_state_name_gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.is_pressed():
-		var mouse_event = event as InputEventMouseButton
-		if mouse_event.button_index == MouseButton.MOUSE_BUTTON_LEFT and mouse_event.double_click:
-			start_rename()
-			accept_event()
+	if FSMGUtils.is_left_click(event) and event.double_click:
+		start_rename()
+		accept_event()
 
 
 func _on_rename_btn_pressed() -> void:
@@ -80,14 +64,13 @@ func _on_rename_btn_pressed() -> void:
 
 
 func _on_gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.is_pressed():
-		if event.button_index == MouseButton.MOUSE_BUTTON_RIGHT:
-			selected = true
-			_get_graph().show_state_popup(get_screen_position() + get_local_mouse_position())
-			accept_event()
-
-		if event.button_index == MouseButton.MOUSE_BUTTON_LEFT:
-			left_clicked.emit(self)
+	if FSMGUtils.is_left_click(event):
+		left_clicked.emit(self)
+	elif FSMGUtils.is_right_click(event):
+		selected = true
+		_get_graph().show_state_popup(get_screen_position() + get_local_mouse_position())
+		accept_event()
+			
 
 
 #endregion
@@ -113,7 +96,7 @@ func _get_graph() -> GraphManager:
 	return get_parent() as GraphManager
 
 
-func _set_ui_labels(script: Script) -> void:
+func _set_state(script: Script) -> void:
 	var file_string: String = script.resource_path.get_file()
 	var file_name: String = file_string.get_basename()
 
@@ -126,7 +109,3 @@ func _set_ui_labels(script: Script) -> void:
 
 
 #endregion
-
-
-func delete() -> void:
-	queue_free()

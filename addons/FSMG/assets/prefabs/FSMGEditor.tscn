@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://1kp3mdy2jhlx"]
 
-[ext_resource type="Script" uid="uid://dkm1ogetfmal4" path="res://addons/FSMG/assets/scripts/ui/editors/fsmg_editor.gd" id="1_a6vji"]
+[ext_resource type="Script" uid="uid://bidct0st3cqok" path="res://addons/FSMG/assets/scripts/ui/editors/fsmg_editor.gd" id="1_a6vji"]
 [ext_resource type="Texture2D" uid="uid://cpt41xff6r3m3" path="res://addons/FSMG/assets/icons/tag_icon.svg" id="2_ee56u"]
 [ext_resource type="Texture2D" uid="uid://xnr8xmyx0f2a" path="res://addons/FSMG/assets/icons/action_icon.svg" id="2_i33fc"]
 [ext_resource type="Texture2D" uid="uid://ctr0s2nne5ws2" path="res://addons/FSMG/assets/icons/state_icon.svg" id="2_iifj4"]
 [ext_resource type="Texture2D" uid="uid://de78yag2u4del" path="res://addons/FSMG/assets/icons/check_icon.svg" id="3_jmltf"]
 [ext_resource type="Texture2D" uid="uid://dfqkqa51fxxmx" path="res://addons/FSMG/assets/icons/script_icon.svg" id="4_74ojv"]
+[ext_resource type="Script" uid="uid://cg3twq3pcvtfw" path="res://addons/FSMG/assets/scripts/ui/editors/action/action_editor.gd" id="7_3m0ev"]
+[ext_resource type="Script" uid="uid://dkm1ogetfmal4" path="res://addons/FSMG/assets/scripts/ui/editors/transition_editor.gd" id="8_fn4ay"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_por11"]
 content_margin_left = 0.0
@@ -24,14 +26,17 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rnxt"]
-content_margin_top = 5.0
-content_margin_bottom = 5.0
-bg_color = Color(0.15487596, 0.154876, 0.15487596, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ati2"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
+corner_detail = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tiq8f"]
 content_margin_left = 0.0
@@ -122,19 +127,17 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="FSMGEditor" type="PanelContainer" unique_id=1658060095 node_paths=PackedStringArray("_display_name_line_edit", "_pick_action_script_btn", "_condition_checkbox", "_pick_next_state_script_btn")]
+[node name="FSMGEditor" type="PanelContainer" unique_id=1658060095 node_paths=PackedStringArray("_transition_editor")]
+custom_minimum_size = Vector2(290, 311)
 offset_left = 22.0
 offset_top = 321.0
-offset_right = 241.0
+offset_right = 312.0
 offset_bottom = 632.0
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.2
 theme_override_styles/panel = SubResource("StyleBoxFlat_por11")
 script = ExtResource("1_a6vji")
-_display_name_line_edit = NodePath("MarginContainer/VBoxContainer/Body/FieldsVbox/DisplayNameField/DisplayNameVbox/Field/DisplayNameLineEdit")
-_pick_action_script_btn = NodePath("MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox/Field/MarginContainer/HBoxContainer/PickActionButton")
-_condition_checkbox = NodePath("MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField/ConditionVbox/Field/MarginContainer/ConditionCheckBox")
-_pick_next_state_script_btn = NodePath("MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox/Field/MarginContainer/PickNextStateButton")
+_transition_editor = NodePath("MarginContainer/TabContainer/TransitionEditor")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=994786940]
 layout_mode = 2
@@ -143,54 +146,125 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=866608294]
+[node name="TabContainer" type="TabContainer" parent="MarginContainer" unique_id=1877601870]
 layout_mode = 2
-theme_override_constants/separation = 10
+tab_alignment = 1
+current_tab = 0
+tab_0/title = "Action Editor"
+tab_1/title = "Transition Editor"
 
-[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1592023864]
+[node name="ActionEditor" type="MarginContainer" parent="MarginContainer/TabContainer" unique_id=1792162812 node_paths=PackedStringArray("_fsmg_editor", "_empty_indicator_label", "_actions_vbox")]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_8rnxt")
-text = "- Transition -"
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+script = ExtResource("7_3m0ev")
+_fsmg_editor = NodePath("../../..")
+_empty_indicator_label = NodePath("Vbox/ScrollContainer/ActionsVbox/EmptyIndicatorLabel")
+_actions_vbox = NodePath("Vbox/ScrollContainer/ActionsVbox")
+metadata/_tab_index = 0
+metadata/_tab_name = "Action Editor"
+
+[node name="Vbox" type="VBoxContainer" parent="MarginContainer/TabContainer/ActionEditor" unique_id=1972741770]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/TabContainer/ActionEditor/Vbox" unique_id=2050807705]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ActionsVbox" type="VBoxContainer" parent="MarginContainer/TabContainer/ActionEditor/Vbox/ScrollContainer" unique_id=1434570694]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="EmptyIndicatorLabel" type="Label" parent="MarginContainer/TabContainer/ActionEditor/Vbox/ScrollContainer/ActionsVbox" unique_id=1627397750]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0.51718444, 0.5171845, 0.51718444, 1)
+text = "No entries found"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Body" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=2063527293]
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/TabContainer/ActionEditor/Vbox" unique_id=976198606]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/TabContainer/ActionEditor/Vbox" unique_id=158922995]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="AddActionBtn" type="Button" parent="MarginContainer/TabContainer/ActionEditor/Vbox/HBoxContainer" unique_id=1689892188]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_3ati2")
+text = "Add Action"
+
+[node name="DeleteActionBtn" type="Button" parent="MarginContainer/TabContainer/ActionEditor/Vbox/HBoxContainer" unique_id=387776445]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_3ati2")
+text = "Delete Action"
+
+[node name="TransitionEditor" type="MarginContainer" parent="MarginContainer/TabContainer" unique_id=2063527293 node_paths=PackedStringArray("_fsmg_editor", "_display_name_line_edit", "_pick_action_script_btn", "_condition_checkbox", "_pick_next_state_script_btn", "_fields_vbox", "_empty_indicator_label")]
+visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
+theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
+script = ExtResource("8_fn4ay")
+_fsmg_editor = NodePath("../../..")
+_display_name_line_edit = NodePath("FieldsVbox/DisplayNameField/DisplayNameVbox/Field/DisplayNameLineEdit")
+_pick_action_script_btn = NodePath("FieldsVbox/ActionField/ActionVbox/Field/MarginContainer/HBoxContainer/PickActionButton")
+_condition_checkbox = NodePath("FieldsVbox/ConditionField/ConditionVbox/Field/MarginContainer/ConditionCheckBox")
+_pick_next_state_script_btn = NodePath("FieldsVbox/NextStateField/NextStateVbox/Field/MarginContainer/PickNextStateButton")
+_fields_vbox = NodePath("FieldsVbox")
+_empty_indicator_label = NodePath("EmptyIndicatorLabel")
+metadata/_tab_index = 1
+metadata/_tab_name = "Transition Editor"
 
-[node name="FieldsVbox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Body" unique_id=736147651]
+[node name="EmptyIndicatorLabel" type="Label" parent="MarginContainer/TabContainer/TransitionEditor" unique_id=520800908]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0.51718444, 0.5171845, 0.51718444, 1)
+text = "No Transition Selected"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FieldsVbox" type="VBoxContainer" parent="MarginContainer/TabContainer/TransitionEditor" unique_id=736147651]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 10
+alignment = 1
 
-[node name="DisplayNameField" type="PanelContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox" unique_id=361323573]
+[node name="DisplayNameField" type="PanelContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox" unique_id=361323573]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tiq8f")
 
-[node name="DisplayNameVbox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/DisplayNameField" unique_id=1278014618]
+[node name="DisplayNameVbox" type="VBoxContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/DisplayNameField" unique_id=1278014618]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/DisplayNameField/DisplayNameVbox" unique_id=2011199019]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/DisplayNameField/DisplayNameVbox" unique_id=2011199019]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/DisplayNameField/DisplayNameVbox/MarginContainer" unique_id=1131453582]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/DisplayNameField/DisplayNameVbox/MarginContainer" unique_id=1131453582]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="IconContainer" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/DisplayNameField/DisplayNameVbox/MarginContainer/HBoxContainer" unique_id=1664981311]
+[node name="IconContainer" type="AspectRatioContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/DisplayNameField/DisplayNameVbox/MarginContainer/HBoxContainer" unique_id=1664981311]
 layout_mode = 2
 stretch_mode = 0
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/DisplayNameField/DisplayNameVbox/MarginContainer/HBoxContainer/IconContainer" unique_id=1324296106]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/DisplayNameField/DisplayNameVbox/MarginContainer/HBoxContainer/IconContainer" unique_id=1324296106]
 layout_mode = 2
 texture = ExtResource("2_ee56u")
 
-[node name="PropertyLabel" type="Label" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/DisplayNameField/DisplayNameVbox/MarginContainer/HBoxContainer" unique_id=911529302]
+[node name="PropertyLabel" type="Label" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/DisplayNameField/DisplayNameVbox/MarginContainer/HBoxContainer" unique_id=911529302]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_font_sizes/font_size = 12
@@ -198,43 +272,43 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_por11")
 text = "Display Name"
 vertical_alignment = 1
 
-[node name="Field" type="PanelContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/DisplayNameField/DisplayNameVbox" unique_id=1724397307]
+[node name="Field" type="PanelContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/DisplayNameField/DisplayNameVbox" unique_id=1724397307]
 custom_maximum_size = Vector2(-1, 31)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hrmhq")
 
-[node name="DisplayNameLineEdit" type="LineEdit" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/DisplayNameField/DisplayNameVbox/Field" unique_id=450747139]
+[node name="DisplayNameLineEdit" type="LineEdit" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/DisplayNameField/DisplayNameVbox/Field" unique_id=450747139]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 placeholder_text = "TransitionName"
 alignment = 1
 
-[node name="ActionField" type="PanelContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox" unique_id=256372167]
+[node name="ActionField" type="PanelContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox" unique_id=256372167]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tiq8f")
 
-[node name="ActionVbox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField" unique_id=2067402798]
+[node name="ActionVbox" type="VBoxContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ActionField" unique_id=2067402798]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox" unique_id=363384442]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ActionField/ActionVbox" unique_id=363384442]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox/MarginContainer" unique_id=1488796106]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ActionField/ActionVbox/MarginContainer" unique_id=1488796106]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="IconContainer" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox/MarginContainer/HBoxContainer" unique_id=1840625080]
+[node name="IconContainer" type="AspectRatioContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ActionField/ActionVbox/MarginContainer/HBoxContainer" unique_id=1840625080]
 layout_mode = 2
 stretch_mode = 0
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox/MarginContainer/HBoxContainer/IconContainer" unique_id=1431269079]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ActionField/ActionVbox/MarginContainer/HBoxContainer/IconContainer" unique_id=1431269079]
 layout_mode = 2
 texture = ExtResource("2_i33fc")
 
-[node name="PropertyLabel" type="Label" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox/MarginContainer/HBoxContainer" unique_id=914182093]
+[node name="PropertyLabel" type="Label" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ActionField/ActionVbox/MarginContainer/HBoxContainer" unique_id=914182093]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_font_sizes/font_size = 12
@@ -242,55 +316,55 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_por11")
 text = "Action"
 vertical_alignment = 1
 
-[node name="Field" type="PanelContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox" unique_id=2123514560]
+[node name="Field" type="PanelContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ActionField/ActionVbox" unique_id=2123514560]
 custom_maximum_size = Vector2(-1, 31)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hrmhq")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox/Field" unique_id=298244996]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ActionField/ActionVbox/Field" unique_id=298244996]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox/Field/MarginContainer" unique_id=741027230]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ActionField/ActionVbox/Field/MarginContainer" unique_id=741027230]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="PickActionButton" type="Button" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox/Field/MarginContainer/HBoxContainer" unique_id=96874222]
+[node name="PickActionButton" type="Button" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ActionField/ActionVbox/Field/MarginContainer/HBoxContainer" unique_id=96874222]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 14
 text = "Pick Action"
 icon = ExtResource("4_74ojv")
 
-[node name="ConditionField" type="PanelContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox" unique_id=1305137943]
+[node name="ConditionField" type="PanelContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox" unique_id=1305137943]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_s1u27")
 
-[node name="ConditionVbox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField" unique_id=1211987109]
+[node name="ConditionVbox" type="VBoxContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ConditionField" unique_id=1211987109]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 0
 
-[node name="Header" type="MarginContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField/ConditionVbox" unique_id=1408921401]
+[node name="Header" type="MarginContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ConditionField/ConditionVbox" unique_id=1408921401]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField/ConditionVbox/Header" unique_id=525948840]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ConditionField/ConditionVbox/Header" unique_id=525948840]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="IconContainer" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField/ConditionVbox/Header/HBoxContainer" unique_id=2137283012]
+[node name="IconContainer" type="AspectRatioContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ConditionField/ConditionVbox/Header/HBoxContainer" unique_id=2137283012]
 layout_mode = 2
 stretch_mode = 0
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField/ConditionVbox/Header/HBoxContainer/IconContainer" unique_id=711561630]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ConditionField/ConditionVbox/Header/HBoxContainer/IconContainer" unique_id=711561630]
 layout_mode = 2
 texture = ExtResource("3_jmltf")
 
-[node name="PropertyLabel" type="Label" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField/ConditionVbox/Header/HBoxContainer" unique_id=148170449]
+[node name="PropertyLabel" type="Label" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ConditionField/ConditionVbox/Header/HBoxContainer" unique_id=148170449]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_font_sizes/font_size = 12
@@ -298,19 +372,19 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_por11")
 text = "Condition"
 vertical_alignment = 1
 
-[node name="Field" type="PanelContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField/ConditionVbox" unique_id=1247640299]
+[node name="Field" type="PanelContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ConditionField/ConditionVbox" unique_id=1247640299]
 custom_maximum_size = Vector2(-1, 31)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6dvtb")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField/ConditionVbox/Field" unique_id=1959477949]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ConditionField/ConditionVbox/Field" unique_id=1959477949]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 5
 
-[node name="ConditionCheckBox" type="CheckBox" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField/ConditionVbox/Field/MarginContainer" unique_id=2109191217]
+[node name="ConditionCheckBox" type="CheckBox" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ConditionField/ConditionVbox/Field/MarginContainer" unique_id=2109191217]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -324,32 +398,32 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_fn4ay")
 text = "Condition"
 alignment = 1
 
-[node name="NextStateField" type="PanelContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox" unique_id=497948505]
+[node name="NextStateField" type="PanelContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox" unique_id=497948505]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tiq8f")
 
-[node name="NextStateVbox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField" unique_id=1159834793]
+[node name="NextStateVbox" type="VBoxContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/NextStateField" unique_id=1159834793]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 0
 
-[node name="Header" type="MarginContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox" unique_id=1661662330]
+[node name="Header" type="MarginContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/NextStateField/NextStateVbox" unique_id=1661662330]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox/Header" unique_id=403666937]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/NextStateField/NextStateVbox/Header" unique_id=403666937]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="IconContainer" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox/Header/HBoxContainer" unique_id=1596566027]
+[node name="IconContainer" type="AspectRatioContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/NextStateField/NextStateVbox/Header/HBoxContainer" unique_id=1596566027]
 layout_mode = 2
 stretch_mode = 0
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox/Header/HBoxContainer/IconContainer" unique_id=873122222]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/NextStateField/NextStateVbox/Header/HBoxContainer/IconContainer" unique_id=873122222]
 layout_mode = 2
 texture = ExtResource("2_iifj4")
 
-[node name="PropertyLabel" type="Label" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox/Header/HBoxContainer" unique_id=1093604789]
+[node name="PropertyLabel" type="Label" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/NextStateField/NextStateVbox/Header/HBoxContainer" unique_id=1093604789]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_font_sizes/font_size = 12
@@ -357,11 +431,11 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_por11")
 text = "Next State"
 vertical_alignment = 1
 
-[node name="Field" type="PanelContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox" unique_id=205377695]
+[node name="Field" type="PanelContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/NextStateField/NextStateVbox" unique_id=205377695]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_jtk85")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox/Field" unique_id=843294637]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/NextStateField/NextStateVbox/Field" unique_id=843294637]
 custom_maximum_size = Vector2(-1, 31)
 layout_mode = 2
 theme_override_constants/margin_left = 10
@@ -369,7 +443,7 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 5
 
-[node name="PickNextStateButton" type="Button" parent="MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox/Field/MarginContainer" unique_id=415133923]
+[node name="PickNextStateButton" type="Button" parent="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/NextStateField/NextStateVbox/Field/MarginContainer" unique_id=415133923]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 14
@@ -377,7 +451,10 @@ text = "Pick Next State"
 icon = ExtResource("4_74ojv")
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]
-[connection signal="text_changed" from="MarginContainer/VBoxContainer/Body/FieldsVbox/DisplayNameField/DisplayNameVbox/Field/DisplayNameLineEdit" to="." method="_on_display_name_line_edit_text_changed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Body/FieldsVbox/ActionField/ActionVbox/Field/MarginContainer/HBoxContainer/PickActionButton" to="." method="_on_pick_action_button_pressed"]
-[connection signal="toggled" from="MarginContainer/VBoxContainer/Body/FieldsVbox/ConditionField/ConditionVbox/Field/MarginContainer/ConditionCheckBox" to="." method="_on_condition_check_box_toggled"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Body/FieldsVbox/NextStateField/NextStateVbox/Field/MarginContainer/PickNextStateButton" to="." method="_on_pick_next_state_button_pressed"]
+[connection signal="gui_input" from="MarginContainer/TabContainer/ActionEditor" to="MarginContainer/TabContainer/ActionEditor" method="_on_gui_input"]
+[connection signal="pressed" from="MarginContainer/TabContainer/ActionEditor/Vbox/HBoxContainer/AddActionBtn" to="MarginContainer/TabContainer/ActionEditor" method="_on_add_action_btn_pressed"]
+[connection signal="pressed" from="MarginContainer/TabContainer/ActionEditor/Vbox/HBoxContainer/DeleteActionBtn" to="MarginContainer/TabContainer/ActionEditor" method="_on_delete_action_btn_pressed"]
+[connection signal="text_changed" from="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/DisplayNameField/DisplayNameVbox/Field/DisplayNameLineEdit" to="MarginContainer/TabContainer/TransitionEditor" method="_on_display_name_line_edit_text_changed"]
+[connection signal="pressed" from="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ActionField/ActionVbox/Field/MarginContainer/HBoxContainer/PickActionButton" to="MarginContainer/TabContainer/TransitionEditor" method="_on_pick_action_button_pressed"]
+[connection signal="toggled" from="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/ConditionField/ConditionVbox/Field/MarginContainer/ConditionCheckBox" to="MarginContainer/TabContainer/TransitionEditor" method="_on_condition_check_box_toggled"]
+[connection signal="pressed" from="MarginContainer/TabContainer/TransitionEditor/FieldsVbox/NextStateField/NextStateVbox/Field/MarginContainer/PickNextStateButton" to="MarginContainer/TabContainer/TransitionEditor" method="_on_pick_next_state_button_pressed"]

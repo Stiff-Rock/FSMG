@@ -2,7 +2,7 @@
 extends EditorPlugin
 
 var _dock: EditorDock
-var _FSMG_dock_manager: FSMGDockManager
+var _FSMG_dock_manager: FSMGManager
 var _state_machine_editor_plugin: EditorInspectorPlugin
 
 
@@ -77,7 +77,7 @@ func _on_open_fsmg_requested(target: BaseStateMachine) -> void:
 	if not _dock or not _FSMG_dock_manager or not target:
 		return
 
-	_FSMG_dock_manager.set_target_state_machine(target)
+	_FSMG_dock_manager.load_state_machine(target)
 	_dock.make_visible()
 
 
@@ -86,7 +86,7 @@ func _on_selection_changed() -> void:
 	if selected.is_empty() or selected[0] is not BaseStateMachine:
 		return
 		
-	_FSMG_dock_manager.set_target_state_machine(selected[0])
+	_FSMG_dock_manager.load_state_machine(selected[0])
 
 
 #endregion

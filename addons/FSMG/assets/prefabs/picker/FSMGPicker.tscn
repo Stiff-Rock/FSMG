@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://l0uspd78jc8d"]
 
-[ext_resource type="Script" uid="uid://bwr3vinc2t181" path="res://addons/FSMG/assets/scripts/ui/dock/picker/script_picker.gd" id="1_s33sc"]
+[ext_resource type="Script" uid="uid://bwr3vinc2t181" path="res://addons/FSMG/assets/scripts/ui/dock/picker/fsmg_picker.gd" id="1_s33sc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n4gdv"]
 content_margin_left = 10.0

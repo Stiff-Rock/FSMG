@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://byuhgixnll1vh"]
+
+[ext_resource type="Texture2D" uid="uid://bbvrstkjarfme" path="res://addons/FSMG/assets/icons/rename_icon.svg" id="1_fwja1"]
+[ext_resource type="Script" uid="uid://cek5ui2bc2ltu" path="res://addons/FSMG/assets/scripts/ui/editors/action/action_editor_entry.gd" id="1_suri0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ds37"]
+bg_color = Color(1, 1, 1, 0)
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9615132, 0.96151286, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="ActionEditorEntry" type="PanelContainer" unique_id=1919159043 node_paths=PackedStringArray("_label", "_highlight_border")]
+offset_right = 139.0
+offset_bottom = 34.0
+size_flags_horizontal = 3
+script = ExtResource("1_suri0")
+_label = NodePath("MarginContainer/HBoxContainer/ActionName")
+_highlight_border = NodePath("HighlighPanel")
+
+[node name="HighlighPanel" type="Panel" parent="." unique_id=1915007530]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8ds37")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=984605961]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1242484313]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ActionName" type="Label" parent="MarginContainer/HBoxContainer" unique_id=543289590]
+layout_mode = 2
+text = "NewAction"
+
+[node name="ChangeNameBtnContainer" type="AspectRatioContainer" parent="MarginContainer/HBoxContainer" unique_id=1058770681]
+layout_mode = 2
+stretch_mode = 0
+
+[node name="ChangeNameBtn" type="Button" parent="MarginContainer/HBoxContainer/ChangeNameBtnContainer" unique_id=500380719]
+layout_mode = 2
+icon = ExtResource("1_fwja1")
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/ChangeNameBtnContainer/ChangeNameBtn" to="." method="_on_change_name_btn_pressed"]

@@ -2,14 +2,11 @@
 extends Node
 class_name BaseStateMachine
 
-# TODO: MAKE SEPPARATE STATE MACHINE PLUGIN?
-
 @export_category("Settings")
 @export var entry_point: BaseState
 var current_state: BaseState
 
 @export_subgroup("Features")
-@export var auto_check_transitions: bool = true
 @export var handle_physics: bool = true
 @export var handle_input: bool = true
 
@@ -29,20 +26,22 @@ func _process(delta: float) -> void:
 	if not current_state:
 		return
 
-	current_state.update(delta)
-
-	if auto_check_transitions:
-		_change_state(current_state.check_transitions())
+	var next_state: BaseState = current_state.update(delta)
+	_change_state(next_state)
 
 
 func _physics_process(delta: float) -> void:
-	if handle_physics and current_state:
-		current_state.physics_update(delta)
+	if not handle_physics or not current_state:
+		return
+
+	current_state.physics_update(delta)
 
 
 func _input(event: InputEvent) -> void:
-	if handle_input and current_state:
-		current_state.handle_input(event)
+	if not handle_input or not current_state:
+		return
+		
+	current_state.handle_input(event)
 
 
 func _change_state(new_state: BaseState) -> void:

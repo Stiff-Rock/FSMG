@@ -2,10 +2,19 @@
 extends Node
 class_name BaseState
     
-@export_category("Configuration")
-@export var transitions: Array[Transition] = []
+# Data
+var _state_machine: BaseStateMachine
+var _transitions: Array[Transition]
 
-@onready var _state_machine = get_parent() as BaseStateMachine
+
+func _ready() -> void:
+    _state_machine = get_parent() as BaseStateMachine
+
+    # Add _transitions
+    for i in get_child_count():
+        var child = get_child(i)
+        if child is Transition:
+            _transitions.append(child)
 
 
 #region Virtual methods
@@ -19,29 +28,24 @@ func on_exit() -> void:
     pass
 
 
-func update(delta: float):
+func update(delta: float) -> BaseState:
+    return check_transitions()
+
+
+func physics_update(delta: float) -> void:
     pass
 
 
-func physics_update(delta: float):
-    pass
-
-
-func handle_input(event: InputEvent):
+func handle_input(event: InputEvent) -> void:
     pass
 
 
 #endregion
-
-
-#region Auxiliar methods
 
 
 func check_transitions() -> BaseState:
-    for transition in transitions:
-        if transition.action.check(_state_machine) == transition.condition:
-            return transition.next_state
+    for trans in _transitions:
+        if not trans.action.check():
+            continue
+        return trans.next_state
     return null
-
-
-#endregion

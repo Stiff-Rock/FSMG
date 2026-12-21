@@ -2,7 +2,10 @@
 extends Node
 class_name BaseAction
 
-# Virtual methods for child scripts to override, use super to call parent functions
+# Data
+@onready var _state_machine: BaseStateMachine = get_parent() as BaseStateMachine
 
-func check(owner: BaseStateMachine) -> bool:
+
+# Virtual methods for child scripts to override, use super to call parent functions
+func check() -> bool:
 	return false
